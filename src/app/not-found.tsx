@@ -1,26 +1,32 @@
 import Link from "next/link";
-import { Logo } from "@/components/site/logo";
+import { Wordmark } from "@/components/site/wordmark";
+import { site } from "@/content";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgba(27,57,224,0.10),transparent_60%)]"
-      />
-      <Logo />
-      <p className="mt-14 font-mono text-[10px] tracking-[0.24em] text-muted uppercase">
-        Error 404
-      </p>
-      <h1 className="display-md mt-4 max-w-[18ch]">
-        This page is <span className="accent-italic">after hours</span>.
-      </h1>
-      <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-muted">
-        It is not here, or it never was. Either way, the masjid is still open.
-      </p>
-      <Link href="/" className="btn btn-primary mt-8">
-        Back to the homepage
-      </Link>
+    <main className="edge flex min-h-dvh flex-col">
+      <header className="flex items-center justify-between pt-5 pb-6">
+        <Wordmark />
+        <Link href="/" className="pill">
+          Back to the masjid
+        </Link>
+      </header>
+
+      <div className="flex flex-1 flex-col items-start justify-center border-t border-rule py-16">
+        <p className="label">Error 404</p>
+        <h1 className="mast mt-6 max-w-[16ch] text-[clamp(2.6rem,8vw,6.5rem)]">
+          This page is <span className="italic">after hours</span>.
+        </h1>
+        <p className="mt-6 max-w-[38ch] text-[1.0625rem] leading-[1.5] tracking-[-0.01em]">
+          It is not here, or it never was. Either way, the masjid is still open.
+        </p>
+        <Link href="/" className="mt-9 text-[0.95rem] text-blue underline decoration-rule underline-offset-4">
+          Back to the homepage
+        </Link>
+        <p className="mt-12 text-[0.6875rem] tracking-[0.16em] text-blue/50 uppercase">
+          {site.brand.name}
+        </p>
+      </div>
     </main>
   );
 }

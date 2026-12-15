@@ -52,10 +52,11 @@ export const site: SiteContent = {
     microPoints: ["Ages 18–45", "No experience needed", "Just show up"],
     chips: ["Late-night circles", "Service days", "Quiet company"],
     image: {
-      alt: "Placeholder for a photograph of the crew at the masjid after hours",
+      src: "/photos/dome-symmetry.jpg",
+      alt: "The dome above a prayer hall, photographed from directly below",
       focal: "center",
     },
-    caption: "Placeholder — crew photograph to be supplied",
+    caption: "The prayer hall, a few minutes after Isha",
   },
 
   about: {
@@ -94,7 +95,8 @@ export const site: SiteContent = {
       "Open doors",
     ],
     image: {
-      alt: "Placeholder for a photograph of volunteers at the masjid",
+      src: "/art/bulaq.jpg",
+      alt: "Pencil study of a mosque in Bulaq, drawn in the 19th century",
       focal: "center",
     },
   },
@@ -120,7 +122,8 @@ export const site: SiteContent = {
         detail:
           "A short reminder, then the floor opens. Usually someone stays back long after everyone else has gone home — that is the whole point.",
         image: {
-          alt: "Placeholder for a photograph of the After Isha circle",
+          src: "/photos/dome-lattice.jpg",
+      alt: "The underside of a mosque dome, its latticework lit from below",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -135,7 +138,8 @@ export const site: SiteContent = {
         detail:
           "We show up with gloves and too many brooms. Nobody takes a photo of the mop, and that is fine.",
         image: {
-          alt: "Placeholder for a photograph of a masjid clean-up day",
+          src: "/photos/arcade-pink.jpg",
+      alt: "A run of pointed arches along a mosque arcade",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -149,7 +153,8 @@ export const site: SiteContent = {
         detail:
           "Cooking, serving, washing up, sitting with whoever is still there at 3am. The most tired and most alive we get all year.",
         image: {
-          alt: "Placeholder for a photograph of Ramadan nights at the masjid",
+          src: "/photos/arch-stair.jpg",
+      alt: "A stairway climbing through a marble arch",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -163,7 +168,8 @@ export const site: SiteContent = {
         detail:
           "No introductions to the room, no being asked to share. Just a name, a cup of tea, and someone to sit next to.",
         image: {
-          alt: "Placeholder for a photograph of a welcome night",
+          src: "/photos/entrance-people.jpg",
+      alt: "People arriving at a mosque entrance in the late afternoon",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -177,7 +183,8 @@ export const site: SiteContent = {
         detail:
           "Mats out, shoes in a pile, someone always forgets a phone charger. Ends with roti canai and a lot of yawning.",
         image: {
-          alt: "Placeholder for a photograph of a youth qiyam night",
+          src: "/photos/mosque-water.jpg",
+      alt: "A mosque reflected in still water at dusk",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -191,7 +198,8 @@ export const site: SiteContent = {
         detail:
           "A pot of something, a table that keeps growing, and containers going out the door at the end of the night.",
         image: {
-          alt: "Placeholder for a photograph of a shared meal",
+          src: "/photos/dome-symmetry.jpg",
+      alt: "The dome above a prayer hall, photographed from directly below",
           focal: "center",
         },
         status: "Recap coming soon",
@@ -212,7 +220,8 @@ export const site: SiteContent = {
         excerpt:
           "It was never a plan. A few of us just kept not leaving, and eventually the masjid noticed.",
         image: {
-          alt: "Placeholder for the article image",
+          src: "/photos/entrance-people.jpg",
+      alt: "People arriving at a mosque entrance in the late afternoon",
           focal: "center",
         },
         sample: true,
@@ -225,7 +234,8 @@ export const site: SiteContent = {
         excerpt:
           "Six brooms, one broken vacuum, and a storeroom nobody had opened in years. A short field report.",
         image: {
-          alt: "Placeholder for the article image",
+          src: "/photos/arcade-pink.jpg",
+      alt: "A run of pointed arches along a mosque arcade",
           focal: "center",
         },
         sample: true,
@@ -238,7 +248,8 @@ export const site: SiteContent = {
         excerpt:
           "On the ten seconds before someone decides whether to come in, and why they matter more than the programme.",
         image: {
-          alt: "Placeholder for the article image",
+          src: "/photos/arch-stair.jpg",
+      alt: "A stairway climbing through a marble arch",
           focal: "center",
         },
         sample: true,
@@ -251,7 +262,8 @@ export const site: SiteContent = {
         excerpt:
           "Fewer meetings, more mats on the floor. What we changed after our first month of running things.",
         image: {
-          alt: "Placeholder for the article image",
+          src: "/photos/mosque-water.jpg",
+      alt: "A mosque reflected in still water at dusk",
           focal: "center",
         },
         sample: true,
@@ -321,4 +333,40 @@ export const site: SiteContent = {
     note: "Built by the crew. Updated by hand.",
     legal: "© 2026 Masjid After Hours Crew. All rights reserved.",
   },
+
+  /**
+   * Sample crew list — replace names and roles with the real people before
+   * the site goes public.
+   */
+  crew: [
+    { name: "Amir Hakim", role: "Coordinates the after-Isha circles" },
+    { name: "Nadia Rahman", role: "Keeps the calendar, the group chat and everyone's names straight" },
+    { name: "Yusuf Ismail", role: "Clean-up days, logistics, the van" },
+    { name: "Sarah Tan", role: "Welcome nights — usually the first person at the door" },
+  ],
+
+  voices: [
+    {
+      quote: "I came for one night and stayed for the whole month.",
+      name: "Aisyah",
+      detail: "First-timer, 2025",
+    },
+    {
+      quote: "Nobody asked me to sign anything. Someone just handed me a cup of tea.",
+      name: "Daniel",
+      detail: "Volunteer since 2024",
+    },
+    {
+      quote: "It is the only place I know where being early or late does not matter.",
+      name: "Hakim",
+      detail: "Student, comes after class",
+    },
+  ],
+
+  ticker: [
+    { text: "Newcomer welcome night — second Friday, after Isha" },
+    { text: "Clean-up day — Sunday, 8am, bring gloves" },
+    { text: "Ramadan prep starts soon — join the list" },
+    { text: "The tea is always too strong. That is the point." },
+  ],
 };

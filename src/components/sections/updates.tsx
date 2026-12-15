@@ -1,229 +1,142 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { site, type Post } from "@/content";
-import { Media } from "@/components/media/media";
-import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
-import { TallyCta } from "@/components/site/tally-cta";
+import { InkFade } from "@/components/site/ink-fade";
 
-const { updates } = site;
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+const KIND_LABEL: Record<string, string> = {
+  note: "Note",
+  recap: "Recap",
+  update: "Update",
+  press: "Press",
+};
 
-/** Deterministic date format so server and client always agree. */
 function formatDate(iso: string) {
-  const [year, month, day] = iso.split("-").map(Number);
-  if (!year || !month || !day) return iso;
-  return `${day} ${MONTHS[month - 1]} ${year}`;
+  const date = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 }
 
+/**
+ * Updates — a dated register, read like a noticeboard rather than a blog.
+ * Clicking a row opens the full note.
+ */
 export function Updates() {
+  const { updates } = site;
   const [active, setActive] = useState<Post | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!active) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActive(null);
-    }
-
-    window.addEventListener("keydown", onKeyDown);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
     };
   }, [active]);
 
-  const [lead, ...rest] = updates.items;
-
   return (
-    <section id="updates" className="section border-t border-line bg-mist/70">
-      <div className="shell">
-        <SectionHeading
-          eyebrow={updates.eyebrow}
-          title={updates.title}
-          lead={updates.lead}
-          action={
-            <TallyCta cta={updates.cta} className="btn btn-ghost btn-sm">
-              {updates.cta.label}
-              <ArrowIcon />
-            </TallyCta>
-          }
-        />
-
-        <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-3">
-          {lead ? (
-            <Reveal className="lg:col-span-2">
-              <button
-                type="button"
-                onClick={() => setActive(lead)}
-                className="card card-hover group flex h-full w-full flex-col overflow-hidden text-left"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Media
-                    image={lead.image}
-                    seed={11}
-                    label={`${lead.id}.jpg`}
-                    sizes="(max-width: 1024px) 100vw, 720px"
-                    className="h-full w-full"
-                    imageClassName="transition-transform duration-[1.1s] group-hover:scale-[1.03]"
-                  />
-                  <span className="chip absolute top-4 left-4">{lead.kind}</span>
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
-                    {lead.kind} · {formatDate(lead.date)}
-                  </p>
-                  <h3 className="mt-3 font-serif text-[1.7rem] leading-[1.15] text-ink transition-colors duration-300 group-hover:text-blue sm:text-[2.1rem]">
-                    {lead.title}
-                  </h3>
-                  <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-muted">
-                    {lead.excerpt}
-                  </p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-blue uppercase">
-                    Preview
-                    <ArrowIcon />
-                  </span>
-                </div>
-              </button>
-            </Reveal>
-          ) : null}
-
-          <Reveal delay={1} className="h-full">
-            <div className="card flex h-full flex-col divide-y divide-line overflow-hidden">
-              {rest.map((post) => (
-                <button
-                  key={post.id}
-                  type="button"
-                  onClick={() => setActive(post)}
-                  className="group flex flex-1 items-center gap-4 p-4 text-left transition-colors duration-300 hover:bg-ice/60 sm:p-5"
-                >
-                  <Media
-                    image={post.image}
-                    seed={post.title.length}
-                    label={`${post.id}.jpg`}
-                    sizes="96px"
-                    showLabel={false}
-                    className="h-[84px] w-[84px] shrink-0 rounded-xl"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-mono text-[9px] tracking-[0.16em] text-muted uppercase">
-                      {post.kind} · {formatDate(post.date)}
-                    </p>
-                    <p className="mt-1.5 line-clamp-2 text-[15px] leading-snug font-medium text-ink transition-colors duration-300 group-hover:text-blue">
-                      {post.title}
-                    </p>
-                    <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </Reveal>
+    <section id="updates" className="edge py-[clamp(3.5rem,9vw,8rem)]">
+      <div className="grid grid-cols-12 items-end gap-x-0 gap-y-6 md:gap-x-8">
+        <div className="col-span-12 md:col-span-7">
+          <p className="label">{updates.eyebrow}</p>
+          <InkFade as="h2" className="statement mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)]">
+            {updates.title}
+          </InkFade>
         </div>
+        <p className="col-span-12 max-w-[24rem] text-[1.0625rem] leading-[1.5] tracking-[-0.01em] md:col-span-4 md:col-start-9">
+          {updates.lead}
+        </p>
       </div>
 
-      {active ? (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
-          <div
-            aria-hidden="true"
-            onClick={() => setActive(null)}
-            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="post-dialog-title"
-            className="animate-in relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[1.5rem] bg-white shadow-[0_40px_120px_-40px_rgba(6,11,24,0.5)]"
-          >
+      <ul className="mt-10 border-b border-rule">
+        {updates.items.map((post) => (
+          <li key={post.id} className="border-t border-rule">
             <button
-              ref={closeRef}
               type="button"
-              onClick={() => setActive(null)}
-              aria-label="Close article preview"
-              className="absolute top-4 right-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-line bg-white/90 text-ink backdrop-blur transition-colors hover:border-blue/30 hover:text-blue"
+              onClick={() => setActive(post)}
+              className="group grid w-full grid-cols-12 items-baseline gap-x-0 gap-y-1 py-5 text-left md:gap-x-6 md:py-6"
             >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="m4 4 8 8M12 4l-8 8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <span className="col-span-12 text-[0.6875rem] tracking-[0.16em] text-blue/70 uppercase md:col-span-2">
+                {formatDate(post.date)}
+              </span>
+              <span className="col-span-10 font-serif text-[clamp(1.25rem,2.1vw,1.75rem)] leading-[1.2] tracking-[-0.025em] transition-colors duration-300 group-hover:text-blue md:col-span-7">
+                {post.title}
+              </span>
+              <span className="col-span-1 hidden text-right text-[0.6875rem] tracking-[0.16em] text-blue/50 uppercase md:col-span-2 md:block">
+                {KIND_LABEL[post.kind] ?? post.kind}
+              </span>
+              <span
+                aria-hidden="true"
+                className="row-arrow col-span-2 justify-self-end text-[1.2rem] text-blue md:col-span-1"
+              >
+                ↗
+              </span>
             </button>
+          </li>
+        ))}
+      </ul>
 
-            <div className="relative aspect-[16/9] overflow-hidden">
-              <Media
-                image={active.image}
-                seed={active.title.length}
-                label={`${active.id}.jpg`}
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="h-full w-full"
+      {active ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="post-title"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-blue/20 p-4 backdrop-blur-[2px] sm:items-center"
+          onClick={() => setActive(null)}
+        >
+          <article
+            className="max-h-[88svh] w-full max-w-2xl overflow-auto bg-paper p-6 shadow-[0_40px_80px_-40px_rgba(42,46,205,0.45)] sm:p-9"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-6">
+              <div>
+                <p className="label">
+                  {formatDate(active.date)} · {KIND_LABEL[active.kind] ?? active.kind}
+                </p>
+                <h2 id="post-title" className="statement mt-3 text-[clamp(1.6rem,3.4vw,2.3rem)]">
+                  {active.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActive(null)}
+                aria-label="Close"
+                className="text-[1.3rem] leading-none text-blue"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="relative mt-6 aspect-[16/9] w-full bg-mist">
+              <Image
+                src={active.image.src || "/photos/entrance-people.jpg"}
+                alt={active.image.alt}
+                fill
+                sizes="(max-width: 768px) 90vw, 640px"
+                className="object-cover"
               />
             </div>
 
-            <div className="p-6 sm:p-8">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
-                {active.kind} · {formatDate(active.date)}
-              </p>
-              <h3
-                id="post-dialog-title"
-                className="mt-3 font-serif text-[1.8rem] leading-[1.15] text-ink"
-              >
-                {active.title}
-              </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                {active.excerpt}
-              </p>
-              <p className="mt-6 rounded-xl border border-dashed border-line bg-mist px-4 py-3 text-xs leading-relaxed text-muted">
-                This is a sample post. Article publishing is phase two — the full
-                piece will be added by the crew.
-              </p>
-            </div>
-          </div>
+            <p className="mt-6 text-[1.0625rem] leading-[1.55]">{active.excerpt}</p>
+            {active.sample ? (
+              <p className="label mt-4 text-blue/60">Sample note — replace before launch</p>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setActive(null)}
+              className="mt-7 rounded-full border border-rule px-5 py-3 text-[0.95rem] text-blue"
+            >
+              Close
+            </button>
+          </article>
         </div>
       ) : null}
     </section>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className="transition-transform duration-300 group-hover:translate-x-0.5"
-    >
-      <path
-        d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

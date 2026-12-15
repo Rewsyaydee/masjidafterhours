@@ -1,90 +1,71 @@
+import Link from "next/link";
 import { site } from "@/content";
-import { Logo } from "./logo";
+import { Plate } from "@/components/site/plate";
 
+/**
+ * Footer — the second blue field. Wordmark left, contact and links right,
+ * then a strip of the 1849 lithograph along the very bottom edge.
+ */
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-white">
-      <div className="shell pt-14 lg:pt-20">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
-          <div>
-            <Logo />
-            <p className="mt-5 max-w-[24ch] text-sm leading-relaxed text-muted">
+    <footer className="edge pt-[clamp(2.5rem,5vw,4rem)]">
+      <div className="bg-blue text-white">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-10 md:gap-x-8 p-[clamp(1.5rem,4.5vw,4rem)]">
+          <div className="col-span-12 md:col-span-5">
+            <p className="font-serif text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[0.95] tracking-[-0.035em] uppercase">
+              <span className="block">Masjid</span>
+              <span className="block">After Hours</span>
+              <span className="block">Crew</span>
+            </p>
+            <p className="mt-6 max-w-[22rem] text-[0.95rem] leading-[1.5] text-white/70">
               {site.footer.tagline}
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase">
-              Explore
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              {site.nav.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="link-underline text-sm text-ink/80 hover:text-blue"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+          <div className="col-span-6 md:col-span-2 md:col-start-7">
+            <p className="text-[0.6875rem] tracking-[0.16em] text-white/50 uppercase">Go to</p>
+            <ul className="mt-4 space-y-2 text-[0.95rem]">
+              {site.nav
+                .filter((item) => item.href.startsWith("#"))
+                .map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="transition-colors duration-300 hover:text-white/70">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
             </ul>
-          </nav>
+          </div>
 
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase">
-              Say hello
-            </p>
+          <div className="col-span-6 md:col-span-3 md:col-start-10">
+            <p className="text-[0.6875rem] tracking-[0.16em] text-white/50 uppercase">Say hello</p>
             <a
               href={`mailto:${site.contact.email}`}
-              className="link-underline mt-4 inline-block text-sm break-all text-ink/80 hover:text-blue"
+              className="mt-4 block break-words text-[0.95rem] underline decoration-white/30 underline-offset-4 transition-colors duration-300 hover:text-white/70"
             >
               {site.contact.email}
             </a>
-            <p className="mt-3 text-sm text-muted">{site.contact.location}</p>
-            <a
-              href="#home"
-              className="mt-6 inline-flex items-center gap-1.5 text-xs text-muted hover:text-blue"
-            >
-              Back to top
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 13V3m0 0L4 7m4-4 4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
+            <p className="mt-4 text-[0.9rem] leading-[1.5] text-white/60">{site.contact.location}</p>
+            <p className="mt-1 text-[0.9rem] leading-[1.5] text-white/60">{site.contact.note}</p>
           </div>
         </div>
-      </div>
 
-      {/* Oversized editorial wordmark */}
-      <div aria-hidden="true" className="mt-14 overflow-hidden select-none lg:mt-20">
-        <p className="shell display pb-[0.14em] text-[clamp(2rem,8.4vw,7.8rem)] leading-[1] whitespace-nowrap text-[#eef3ff] uppercase">
-          Masjid After Hours
-        </p>
-      </div>
-
-      <div className="shell flex flex-col gap-3 border-t border-line py-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} {site.brand.name}. All rights reserved.
-        </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-3 border-t border-white/25 px-[clamp(1.5rem,4.5vw,4rem)] py-5 text-[0.75rem] tracking-[0.08em] text-white/55 uppercase sm:flex-row sm:items-center sm:justify-between">
+          <p>{site.footer.legal}</p>
           <p>{site.footer.note}</p>
-          <span aria-hidden="true" className="h-3 w-px bg-line" />
-          <a
-            href="/admin"
-            className="text-muted/60 transition-colors hover:text-blue"
-          >
-            Admin
-          </a>
+          <Link href="/credits" className="transition-colors duration-300 hover:text-white">
+            Credits
+          </Link>
         </div>
       </div>
+
+      {/* bottom plate — a nod to the drawings the site is built around */}
+      <Plate
+        src="/art/cairo-panorama.jpg"
+        position="50% 26%"
+        className="mt-3 h-[clamp(56px,7vw,96px)] w-full opacity-70"
+        sizes="100vw"
+      />
     </footer>
   );
 }

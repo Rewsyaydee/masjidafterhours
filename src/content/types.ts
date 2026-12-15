@@ -151,6 +151,22 @@ export type Footer = {
   legal: string;
 };
 
+export type CrewMember = {
+  name: string;
+  role: string;
+};
+
+export type Voice = {
+  quote: string;
+  name: string;
+  detail: string;
+};
+
+export type TickerItem = {
+  text: string;
+  href?: string;
+};
+
 export type SiteContent = {
   brand: Brand;
   seo: Seo;
@@ -160,6 +176,9 @@ export type SiteContent = {
   programmes: ProgrammeSection;
   updates: UpdatesSection;
   join: Join;
+  crew: CrewMember[];
+  voices: Voice[];
+  ticker: TickerItem[];
   contact: Contact;
   footer: Footer;
 };

@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
-const sans = Instrument_Sans({
+const sans = Inter({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-body",
   display: "swap",
 });
 
-const serif = Instrument_Serif({
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-display",
   display: "swap",
 });
 

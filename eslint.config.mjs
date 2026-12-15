@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Dev-only asset pipeline — not part of the app or the build.
+    "design/**",
   ]),
 ]);
 
