@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Tailwind v4 is compiled as part of the Turbopack pipeline — no PostCSS step.
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  poweredByHeader: false,
 };
 
 export default nextConfig;
