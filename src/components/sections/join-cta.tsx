@@ -11,7 +11,7 @@ export function JoinCta() {
 
   return (
     <section id="join" className="edge py-[clamp(3rem,7vw,6rem)]">
-      <div className="relative overflow-hidden bg-blue text-white">
+      <div className="relative overflow-hidden bg-blue text-white" data-mo="cta">
         <div className="pointer-events-none absolute inset-0 opacity-[0.18]">
           <Image
             src={site.hero.image.src || "/photos/dome-symmetry.jpg"}
@@ -54,7 +54,7 @@ export function JoinCta() {
           </div>
 
           <div className="col-span-12 min-w-0 md:col-span-4 md:col-start-9">
-            <dl className="space-y-4 border-t border-white/25 pt-5">
+            <dl className="space-y-4 border-t border-white/25 pt-5" data-mo="stagger">
               {join.steps.map((step, index) => (
                 <div key={step.title} className="grid grid-cols-[2rem_1fr] gap-3">
                   <dt className="text-[0.6875rem] tracking-[0.16em] text-white/55 uppercase">

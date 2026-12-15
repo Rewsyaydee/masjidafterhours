@@ -8,8 +8,9 @@ import { cn } from "@/lib/cn";
 
 /**
  * Header: navigation left, wordmark centred, one pill on the right — the
- * reference's arrangement. It scrolls away with the page rather than sticking,
- * which keeps the engraving bands uninterrupted.
+ * reference's arrangement. The header sticks, and the motion layer slides it
+ * out of the way on the way down and brings it back on the way up, so the
+ * engraving bands still read uninterrupted.
  */
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -20,17 +21,23 @@ export function SiteHeader() {
       if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    // Freeze the page without touching layout: `touch-action: none` stops touch
+    // scrolling and leaves the scroll offset alone (overflow: hidden on body
+    // would break position: sticky, and on html it would reset the scroll to
+    // the top). The motion layer stops Lenis off the same flag.
+    document.documentElement.style.touchAction = "none";
+    document.body.dataset.menuOpen = "true";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.documentElement.style.touchAction = "";
+      delete document.body.dataset.menuOpen;
     };
   }, [open]);
 
   const links = site.nav.filter((item) => item.href.startsWith("#"));
 
   return (
-    <header className="edge relative z-50 pt-5 pb-6">
+    <header data-site-header className="edge z-50 pt-5 pb-6">
       <div className="flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-start">
         <nav aria-label="Primary" className="hidden items-center gap-6 pt-2 text-[0.95rem] lg:flex">
           {links.map((item) => (
@@ -78,15 +85,18 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — an overlay under the header, so opening it moves nothing. */}
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden transition-[max-height,opacity] duration-500 ease-out lg:hidden",
-          open ? "max-h-[80svh] opacity-100" : "pointer-events-none max-h-0 opacity-0",
+          "absolute inset-x-0 top-full origin-top bg-paper shadow-[0_30px_60px_-40px_rgba(42,46,205,0.5)]",
+          "transition-[opacity,transform] duration-500 ease-out lg:hidden",
+          open
+            ? "visible translate-y-0 opacity-100"
+            : "invisible pointer-events-none -translate-y-3 opacity-0",
         )}
       >
-        <nav aria-label="Mobile" className="mt-6 flex flex-col gap-1 border-t border-rule pt-4">
+        <nav aria-label="Mobile" className="edge flex flex-col gap-1 pb-8 pt-2">
           {links.map((item) => (
             <a
               key={item.href}

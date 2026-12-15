@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site, type Post } from "@/content";
-import { InkFade } from "@/components/site/ink-fade";
 
 const KIND_LABEL: Record<string, string> = {
   note: "Note",
@@ -44,16 +43,16 @@ export function Updates() {
       <div className="grid grid-cols-12 items-end gap-x-0 gap-y-6 md:gap-x-8">
         <div className="col-span-12 md:col-span-7">
           <p className="label">{updates.eyebrow}</p>
-          <InkFade as="h2" className="statement mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)]">
+          <h2 data-mo="headline" className="statement mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)]">
             {updates.title}
-          </InkFade>
+          </h2>
         </div>
-        <p className="col-span-12 max-w-[24rem] text-[1.0625rem] leading-[1.5] tracking-[-0.01em] md:col-span-4 md:col-start-9">
+        <p className="col-span-12 max-w-[24rem] text-[1.0625rem] leading-[1.5] tracking-[-0.01em] md:col-span-4 md:col-start-9" data-mo="rise">
           {updates.lead}
         </p>
       </div>
 
-      <ul className="mt-10 border-b border-rule">
+      <ul className="mt-10 border-b border-rule" data-mo="rows">
         {updates.items.map((post) => (
           <li key={post.id} className="border-t border-rule">
             <button
@@ -86,11 +85,11 @@ export function Updates() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="post-title"
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-blue/20 p-4 backdrop-blur-[2px] sm:items-center"
+          className="modal-shell fixed inset-0 z-[80] flex items-end justify-center bg-blue/20 p-4 backdrop-blur-[2px] sm:items-center"
           onClick={() => setActive(null)}
         >
           <article
-            className="max-h-[88svh] w-full max-w-2xl overflow-auto bg-paper p-6 shadow-[0_40px_80px_-40px_rgba(42,46,205,0.45)] sm:p-9"
+            className="modal-panel max-h-[88svh] w-full max-w-2xl overflow-auto bg-paper p-6 shadow-[0_40px_80px_-40px_rgba(42,46,205,0.45)] sm:p-9"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-6">

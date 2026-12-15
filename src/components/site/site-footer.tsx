@@ -65,6 +65,7 @@ export function SiteFooter() {
         position="50% 26%"
         className="mt-3 h-[clamp(56px,7vw,96px)] w-full opacity-70"
         sizes="100vw"
+        motion="plate"
       />
     </footer>
   );

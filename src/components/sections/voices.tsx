@@ -1,5 +1,4 @@
 import { site } from "@/content";
-import { InkFade } from "@/components/site/ink-fade";
 
 /**
  * Voices — three short quotes from people who came once and then kept coming.
@@ -16,7 +15,7 @@ export function Voices() {
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 border-t border-rule md:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 border-t border-rule md:grid-cols-3" data-mo="stagger">
         {site.voices.map((voice, index) => (
           <figure
             key={voice.name}
@@ -26,9 +25,9 @@ export function Voices() {
               (index < site.voices.length - 1 ? " md:pr-8" : "")
             }
           >
-            <InkFade as="blockquote" className="statement text-[clamp(1.25rem,1.7vw,1.6rem)]">
+            <blockquote className="statement text-[clamp(1.25rem,1.7vw,1.6rem)]">
               “{voice.quote}”
-            </InkFade>
+            </blockquote>
             <figcaption className="mt-6 text-[0.6875rem] tracking-[0.16em] text-blue/70 uppercase">
               {voice.name} <span className="text-blue/40">· {voice.detail}</span>
             </figcaption>

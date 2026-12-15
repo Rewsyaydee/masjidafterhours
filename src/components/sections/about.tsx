@@ -1,7 +1,5 @@
 import Image from "next/image";
 import { site } from "@/content";
-import { InkFade } from "@/components/site/ink-fade";
-import { Reveal } from "@/components/site/reveal";
 
 /**
  * About — a plate on the left, and the argument on the right in a narrow
@@ -12,7 +10,7 @@ export function About() {
 
   return (
     <section id="about" className="edge grid grid-cols-12 gap-y-10 py-[clamp(3.5rem,9vw,8rem)] md:gap-x-8">
-      <Reveal className="col-span-8 col-start-1 md:col-span-4">
+      <div className="col-span-8 col-start-1 md:col-span-4" data-mo="rise">
         <div className="arch-crop relative aspect-[3/4] w-full bg-mist">
           <Image
             src={about.image.src || "/art/bulaq.jpg"}
@@ -24,22 +22,22 @@ export function About() {
           />
         </div>
         <p className="label mt-3 text-blue/70">Mosque at Bulaq · drawn c. 1830</p>
-      </Reveal>
+      </div>
 
       <div className="col-span-12 md:col-span-6 md:col-start-7">
         <p className="label">{about.eyebrow}</p>
 
-        <InkFade as="p" className="statement mt-5 text-[clamp(1.55rem,2.5vw,2.4rem)]">
+        <p data-mo="headline" className="statement mt-5 text-[clamp(1.55rem,2.5vw,2.4rem)]">
           {about.lead}
-        </InkFade>
+        </p>
 
-        <div className="mt-7 max-w-[30rem] space-y-5 text-[1.0625rem] leading-[1.5] tracking-[-0.01em]">
+        <div className="mt-7 max-w-[30rem] space-y-5 text-[1.0625rem] leading-[1.5] tracking-[-0.01em]" data-mo="rise">
           {about.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
 
-        <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-rule pt-6 sm:grid-cols-3">
+        <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-rule pt-6 sm:grid-cols-3" data-mo="stagger">
           {[
             ["01 — Mission", about.mission],
             ["02 — Vision", about.vision],

@@ -55,16 +55,15 @@ One ink, one paper, hairlines, no cards.
 **Type** — Newsreader 300 for display (uppercase, `-0.055em` tracking), Inter for
 body and labels, both served by `next/font`. Utility classes live in
 `src/app/globals.css`: `.mast`, `.statement`, `.label`, `.rule`, `.pill`,
-`.arch-crop`, `.ink-fade`.
+`.arch-crop`.
 
 **Artwork** — the drawings and photographs are real 19th-century plates and
 CC-licensed photographs of Malaysian mosques, baked to a single blue ink in
 `design/bake.js` and shipped as JPEGs in `public/art` and `public/photos`. Every
 one is credited on `/credits` and in [`CREDITS.md`](CREDITS.md).
 
-**Motion** — text arrives pale and settles to ink (`.ink-fade`), a ticker runs
-under the hero, list rows reveal an arch photograph on hover. All of it is
-disabled under `prefers-reduced-motion`.
+**Motion** — GSAP with Lenis smooth scrolling, modelled on the scroll behaviour
+of the reference site the design follows. See [Motion](#motion) below.
 
 ---
 
@@ -235,7 +234,8 @@ src/
 │     ├─ page.tsx           login
 │     └─ console/           the content console
 ├─ components/
-│  ├─ site/                 header, footer, wordmark, ticker, plate, ink-fade…
+│  ├─ site/                 header, footer, wordmark, ticker, plate
+│  ├─ motion/               the GSAP + Lenis scroll layer
 │  ├─ sections/             hero, about, art-band, programmes, join-cta, crew,
 │  │                        voices, updates
 │  ├─ media/                next/image wrapper + designed placeholder art
@@ -269,16 +269,68 @@ only swapped after sign-off.
 
 ---
 
+## Motion
+
+The scroll behaviour is modelled on the reference site the design follows, and
+lives in one file: `src/components/motion/motion-layer.tsx`. It is mounted once
+at the end of the page and returns nothing.
+
+**The stack** is GSAP 3 with Lenis for smooth scrolling. The reference uses
+GreenSock's paid `ScrollSmoother`; Lenis does the same job with the same feel and
+is MIT licensed, which keeps the project free of recurring costs.
+
+**What it does**
+
+| Move | Where | How |
+| --- | --- | --- |
+| Smooth scroll, gliding anchors | whole page | Lenis, driven by `gsap.ticker` |
+| Band settles, headline assembles | hero | one intro timeline, characters at `stagger 0.022` |
+| Headings fill in from pale ink | every section title | words scrubbed from `opacity .14` to `1` |
+| Paragraphs, lists, rows rise in | about, programmes, crew, updates, footer | `y` + `opacity`, reversing on the way back up |
+| Engraving bands close like a curtain | the two art breaks | two clipped halves sliding from ±18 %, then a slow parallax |
+| Blue panel arrives | join us | scale `0.965` → `1` |
+| Header leaves, then returns | sticky header | `yPercent` −120 on the way down, 0 on the way up |
+
+**Declaring motion in markup.** Sections stay server components; they opt in with
+a data attribute and the motion layer does the rest.
+
+| Attribute | Effect |
+| --- | --- |
+| `data-mo="headline"` | splits the element into words and scrubs them to full ink |
+| `data-mo="rise"` | fades and lifts one block |
+| `data-mo="stagger"` | lifts the element's children, one after another |
+| `data-mo="rows"` | the same, tuned for long registers |
+| `data-mo="plate"` | curtain + parallax for an engraving band |
+| `data-mo="cta"` | the arrival scale for the blue panel |
+
+The hero is the exception: it uses `.hero-line` for the characters and
+`data-mo="hero-plate"` / `hero-fade` for the plate and eyebrow.
+
+**Two rules to keep**
+
+- Everything must be legible without motion. Nothing in the CSS hides content
+  until JS runs: the page at rest is the finished design, and the motion only
+  re-arranges how it arrives.
+- Every timeline is created inside a `gsap.context`, and the split text is
+  restored on unmount, so React's strict-mode double mount cannot leave the page
+  half-animated.
+
+**Reduced motion.** With `prefers-reduced-motion: reduce` the layer returns before
+doing anything: no Lenis, no split text, no timelines. The page is static and
+complete. The same is true if JavaScript never arrives.
+
+---
+
 ## Accessibility & performance notes
 
 - Semantic landmarks, one `h1`, visible focus rings, skip link
 - `aria-expanded` / `aria-controls` on the mobile menu; Escape closes overlays
-- Reveal and ink-fade animations are disabled under `prefers-reduced-motion`; a
-  `<noscript>` rule keeps content visible without JS
+- All motion is disabled under `prefers-reduced-motion`, and the page is legible
+  without JavaScript at all
 - Images go through `next/image` (AVIF/WebP, lazy by default, hero prioritised)
 - Fonts are self-hosted through `next/font` — no third-party request, no layout
   shift
-- No icon library, no animation library, no UI kit
+- Two motion dependencies only (GSAP, Lenis) — no UI kit, no icon library
 
 ---
 

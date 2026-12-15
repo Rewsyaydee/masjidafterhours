@@ -9,6 +9,7 @@ import { Voices } from "@/components/sections/voices";
 import { Updates } from "@/components/sections/updates";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { MotionLayer } from "@/components/motion/motion-layer";
 
 export default function HomePage() {
   const jsonLd = {
@@ -56,6 +57,8 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+
+      <MotionLayer />
 
       <script
         type="application/ld+json"

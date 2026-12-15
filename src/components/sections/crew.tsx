@@ -1,5 +1,4 @@
 import { site } from "@/content";
-import { InkFade } from "@/components/site/ink-fade";
 
 /**
  * The crew — a simple register of names and what each person actually does.
@@ -11,9 +10,9 @@ export function Crew() {
       <div className="grid grid-cols-12 gap-x-0 gap-y-6 md:gap-x-8">
         <div className="col-span-12 md:col-span-6">
           <p className="label">04 — The crew</p>
-          <InkFade as="h2" className="statement mt-4 text-[clamp(2rem,4.2vw,3.3rem)]">
+          <h2 data-mo="headline" className="statement mt-4 text-[clamp(2rem,4.2vw,3.3rem)]">
             A handful of people who kept showing up.
-          </InkFade>
+          </h2>
         </div>
         <p className="col-span-12 max-w-[24rem] text-[1.0625rem] leading-[1.5] tracking-[-0.01em] md:col-span-4 md:col-start-9 md:justify-self-end">
           No committee, no titles on the door. Everyone here started by turning up
@@ -21,7 +20,7 @@ export function Crew() {
         </p>
       </div>
 
-      <ul className="mt-10 border-b border-rule">
+      <ul className="mt-10 border-b border-rule" data-mo="rows">
         {site.crew.map((person, index) => (
           <li key={person.name} className="border-t border-rule">
             <div className="grid grid-cols-12 items-baseline gap-x-0 gap-y-1 md:gap-x-6 py-5 md:py-6">
