@@ -254,18 +254,28 @@ public/
 
 ## Deployment (Vercel)
 
+The project is connected to the GitHub repo, so **Vercel deploys on push** — no
+CLI needed for everyday work:
+
+| Push to | Result |
+| --- | --- |
+| `main` | production — `https://masjid-after-hours.vercel.app` |
+| any other branch | a preview deployment for that branch |
+
 ```bash
-npx vercel          # preview deployment
-npx vercel --prod   # production
+npx vercel          # manual preview deployment, if ever needed
+npx vercel --prod   # manual production deployment
 ```
 
-The project is linked in `.vercel/project.json`. After the first deploy, keep
-`seo.url` in `src/content/site.ts` aligned with the domain that is actually live,
-so canonical and Open Graph links stay correct.
+The project link is cached in `.vercel/project.json`; the live connection lives in
+the Vercel dashboard (project → Settings → Git). Keep `seo.url` in
+`src/content/site.ts` aligned with the domain that is actually live, so canonical
+and Open Graph links stay correct.
 
-**Branch flow used for v2:** `main` holds the approved v1 site, `redesign/v2`
-holds the redesign. A preview deployment is made from the branch; production is
-only swapped after sign-off.
+**Branches:** `main` is the current site (v2) and what production builds.
+`redesign/v2` is the same commit, kept as the name the redesign was reviewed
+under. The original v1 site is not on a branch — it is still redeployable from
+Vercel's deployment list if anything should ever be rolled back.
 
 ---
 
