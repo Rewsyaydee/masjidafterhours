@@ -93,6 +93,7 @@ export function MotionLayer() {
       });
 
       const heroPlate = document.querySelector<HTMLElement>("[data-mo='hero-plate'] img");
+      const heroFades = gsap.utils.toArray<HTMLElement>("[data-mo='hero-fade']");
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       if (heroPlate) {
@@ -111,11 +112,13 @@ export function MotionLayer() {
           0.2,
         );
       }
-      intro.from(
-        "[data-mo='hero-fade']",
-        { y: 18, opacity: 0, duration: 1, stagger: 0.1 },
-        0.55,
-      );
+      if (heroFades.length) {
+        intro.from(
+          heroFades,
+          { y: 18, opacity: 0, duration: 1, stagger: 0.1 },
+          0.55,
+        );
+      }
 
       /* Headings: pale ink that fills in, scrubbed across the section. */
       gsap.utils.toArray<HTMLElement>(HEADLINE).forEach((heading) => {
@@ -229,9 +232,8 @@ export function MotionLayer() {
         }
       });
 
-      /* The blue panel. */
-      const cta = document.querySelector<HTMLElement>(CTA);
-      if (cta) {
+      /* Blue panels (Join us and any blue call-to-action sections). */
+      gsap.utils.toArray<HTMLElement>(CTA).forEach((cta) => {
         gsap.from(cta, {
           scale: 0.965,
           opacity: 0.55,
@@ -243,7 +245,7 @@ export function MotionLayer() {
             toggleActions: "play none none reverse",
           },
         });
-      }
+      });
 
       /* Header: leaves on the way down, returns on the way up. */
       const header = document.querySelector<HTMLElement>("[data-site-header]");
@@ -273,12 +275,21 @@ export function MotionLayer() {
       }
     });
 
-    /* While the mobile menu is open the page must not scroll underneath it. */
-    const menuObserver = new MutationObserver(() => {
-      if (document.body.dataset.menuOpen === "true") lenis.stop();
+    /* While the mobile menu or a dialog is open the page must not scroll
+       underneath it. Both set a data flag on <body>; Lenis stops off the same
+       signal as the DOM. */
+    const syncScrollLock = () => {
+      const locked =
+        document.body.dataset.menuOpen === "true" ||
+        document.body.dataset.modalOpen === "true";
+      if (locked) lenis.stop();
       else lenis.start();
+    };
+    const overlayObserver = new MutationObserver(syncScrollLock);
+    overlayObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-menu-open", "data-modal-open"],
     });
-    menuObserver.observe(document.body, { attributes: true, attributeFilter: ["data-menu-open"] });
 
     /* ---------------------------------------------------------------- refresh */
     const refresh = () => ScrollTrigger.refresh();
@@ -288,7 +299,7 @@ export function MotionLayer() {
 
     return () => {
       window.clearTimeout(settle);
-      menuObserver.disconnect();
+      overlayObserver.disconnect();
       window.removeEventListener("load", refresh);
       document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(raf);

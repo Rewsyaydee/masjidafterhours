@@ -1,25 +1,15 @@
-import Image from "next/image";
 import type { ImageRef } from "@/content";
 import { cn } from "@/lib/cn";
+import { focalToPosition } from "@/lib/content/media";
 import { PlaceholderArt } from "./placeholder-art";
-
-const FOCAL: Record<NonNullable<ImageRef["focal"]>, string> = {
-  center: "50% 50%",
-  top: "50% 22%",
-  bottom: "50% 78%",
-  left: "22% 50%",
-  right: "78% 50%",
-};
+import { AppImage } from "./app-image";
 
 /**
  * Media
  * ----------------------------------------------------------------------------
  * Renders a real photograph when `image.src` is set, and a designed, clearly
- * labelled placeholder otherwise. Swapping in photography is a one-line change
- * in the content file.
- *
- * The label is DOM (not part of the artwork) so it stays pinned to the corner
- * whatever the crop, and is hidden entirely in small admin thumbnails.
+ * labelled placeholder otherwise. Used by the admin previews and by editable
+ * content sections that allow an empty image slot.
  */
 export function Media({
   image,
@@ -44,22 +34,23 @@ export function Media({
   return (
     <div className={cn("relative overflow-hidden bg-ice", className)}>
       {image.src ? (
-        <Image
+        <AppImage
           src={image.src}
           alt={image.alt}
+          decorative={image.decorative}
           fill
           sizes={sizes}
           priority={priority}
           className={cn("object-cover", imageClassName)}
-          style={{ objectPosition: FOCAL[image.focal ?? "center"] }}
+          style={{ objectPosition: focalToPosition(image.focal) }}
         />
       ) : (
         <>
-          <div role="img" aria-label={image.alt} className="absolute inset-0">
+          <div role="img" aria-label={image.alt || "Image placeholder"} className="absolute inset-0">
             <PlaceholderArt seed={seed} />
           </div>
           {showLabel ? (
-            <span className="pointer-events-none absolute bottom-4 left-4 inline-flex flex-col gap-0.5 rounded-lg bg-white/85 px-2.5 py-1.5 ring-1 ring-black/5 backdrop-blur-[2px]">
+            <span className="pointer-events-none absolute bottom-3 left-3 inline-flex flex-col gap-0.5 rounded-lg bg-white/85 px-2.5 py-1.5 ring-1 ring-black/5 backdrop-blur-[2px]">
               <span className="flex items-center gap-1.5 font-mono text-[8px] leading-none tracking-[0.18em] text-ink/60 uppercase">
                 <span aria-hidden="true" className="h-1 w-1 rounded-full bg-blue" />
                 Image placeholder

@@ -54,9 +54,14 @@ function loadTallyScript(): Promise<void> {
         return;
       }
       existing.addEventListener("load", ready, { once: true });
-      existing.addEventListener("error", () => reject(new Error("Tally failed")), {
-        once: true,
-      });
+      existing.addEventListener(
+        "error",
+        () => {
+          loadPromise = null;
+          reject(new Error("Tally failed"));
+        },
+        { once: true },
+      );
       return;
     }
 
@@ -64,7 +69,10 @@ function loadTallyScript(): Promise<void> {
     script.src = SCRIPT_SRC;
     script.async = true;
     script.onload = ready;
-    script.onerror = () => reject(new Error("Tally failed"));
+    script.onerror = () => {
+      loadPromise = null;
+      reject(new Error("Tally failed"));
+    };
     document.head.appendChild(script);
   });
 
@@ -73,6 +81,11 @@ function loadTallyScript(): Promise<void> {
 
 function openInNewTab(url: string) {
   window.open(url, "_blank", "noopener,noreferrer");
+}
+
+/** Warm the Tally widget on hover/focus so the click opens instantly. */
+export function preloadTally(): void {
+  void loadTallyScript().catch(() => {});
 }
 
 /**

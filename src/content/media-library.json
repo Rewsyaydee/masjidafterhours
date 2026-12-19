@@ -1,0 +1,52 @@
+[
+  {
+    "src": "/art/bulaq.jpg",
+    "label": "Bulaq",
+    "group": "Art & drawings"
+  },
+  {
+    "src": "/art/cairo-panorama.jpg",
+    "label": "Cairo panorama",
+    "group": "Art & drawings"
+  },
+  {
+    "src": "/art/ibn-tulun.jpg",
+    "label": "Ibn tulun",
+    "group": "Art & drawings"
+  },
+  {
+    "src": "/art/sultan-hassan-plate.jpg",
+    "label": "Sultan hassan plate",
+    "group": "Art & drawings"
+  },
+  {
+    "src": "/photos/arcade-pink.jpg",
+    "label": "Arcade pink",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/arch-stair.jpg",
+    "label": "Arch stair",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/dome-lattice.jpg",
+    "label": "Dome lattice",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/dome-symmetry.jpg",
+    "label": "Dome symmetry",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/entrance-people.jpg",
+    "label": "Entrance people",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/mosque-water.jpg",
+    "label": "Mosque water",
+    "group": "Photographs"
+  }
+]

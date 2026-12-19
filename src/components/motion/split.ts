@@ -45,16 +45,25 @@ export function splitChars(el: HTMLElement): SplitResult {
   const nodes: HTMLElement[] = [];
   const fragment = document.createDocumentFragment();
 
-  for (const character of Array.from(text)) {
-    if (character === " " || character === "\n") {
-      fragment.appendChild(document.createTextNode(character));
+  // Keep each word in its own inline-block wrapper so line breaks only happen
+  // between words, never in the middle of a headline word on narrow screens.
+  const parts = text.split(/(\s+)/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      fragment.appendChild(document.createTextNode(part));
       continue;
     }
-    const span = document.createElement("span");
-    span.className = "mo-char";
-    span.textContent = character;
-    fragment.appendChild(span);
-    nodes.push(span);
+    const word = document.createElement("span");
+    word.className = "mo-word";
+    for (const character of Array.from(part)) {
+      const span = document.createElement("span");
+      span.className = "mo-char";
+      span.textContent = character;
+      word.appendChild(span);
+      nodes.push(span);
+    }
+    fragment.appendChild(word);
   }
 
   visual.appendChild(fragment);

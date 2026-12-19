@@ -19,7 +19,7 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-card: 1.5rem;
   --radius-frame: 2rem;
@@ -48,6 +48,8 @@
     -webkit-text-size-adjust: 100%;
     /* clip, not hidden: keeps position: sticky working for the header */
     overflow-x: clip;
+    /* keep the layout still when a dialog locks the page */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -68,6 +70,11 @@
     outline: 2px solid var(--color-blue);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+
+  /* On the blue fields the blue ring disappears — switch to white. */
+  .bg-blue :focus-visible {
+    outline-color: #fff;
   }
 
   img,
@@ -557,6 +564,22 @@
     object-fit: cover;
   }
 
+  /* Optional soft fade for artwork bands — an overlay, never a blend mode. */
+  .art-fade {
+    position: relative;
+  }
+
+  .art-fade::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: clamp(28px, 34%, 140px);
+    background: linear-gradient(to bottom, rgba(252, 252, 252, 0), var(--color-paper) 94%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
   .pill {
     display: inline-flex;
     align-items: center;
@@ -621,6 +644,134 @@
   .arch-crop {
     border-radius: 999px 999px 0 0;
     overflow: hidden;
+  }
+
+  /* Actions — one shape for every button on the site. */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-blue);
+    border-radius: 999px;
+    background: var(--color-blue);
+    padding: 0.9rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: nowrap;
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .cta:hover {
+    background: #1f23b0;
+    border-color: #1f23b0;
+    transform: translateY(-2px);
+  }
+
+  .cta:active {
+    transform: translateY(0);
+  }
+
+  .cta-ghost {
+    background: transparent;
+    color: var(--color-blue);
+    border-color: var(--color-rule);
+  }
+
+  .cta-ghost:hover {
+    background: transparent;
+    border-color: var(--color-blue);
+  }
+
+  .cta-white {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-blue);
+  }
+
+  .cta-white:hover {
+    background: #fff;
+    border-color: #fff;
+  }
+
+  .cta-outline-white {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+  }
+
+  .cta-outline-white:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #fff;
+  }
+
+  .cta-sm {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.8125rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    color: var(--color-blue);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--color-blue);
+    border-color: var(--color-blue);
+    color: #fff;
+  }
+
+  /* Native dialog — focus trap, Escape and inert background come for free. */
+  .modal-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(100% - 2rem, 42rem);
+    max-width: none;
+    height: fit-content;
+    max-height: 88svh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+
+  .modal-dialog::backdrop {
+    background: rgba(42, 46, 205, 0.22);
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-dialog .modal-panel {
+    max-height: 88svh;
+    overflow: auto;
+    background: var(--color-paper);
+    box-shadow: 0 40px 80px -40px rgba(42, 46, 205, 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta:hover {
+      transform: none;
+    }
   }
 }
 

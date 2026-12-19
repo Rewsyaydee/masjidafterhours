@@ -1,34 +1,57 @@
-import { site } from "@/content";
+import type { Brand } from "@/content";
 import { cn } from "@/lib/cn";
+import { AppImage } from "@/components/media/app-image";
 
 /**
- * The wordmark — three stacked lines of serif caps, set centred in the header
- * and again at the top of the footer. A placeholder until the real logo lands:
- * swap this component and every instance changes with it.
+ * The wordmark — stacked lines of serif caps, or an uploaded logo image when
+ * one is set. Used in the header, footer, credits page, 404 page and admin.
  */
 export function Wordmark({
+  brand,
   className,
-  lines = ["Masjid", "After Hours", "Crew"],
   size = "sm",
 }: {
+  brand: Brand;
   className?: string;
-  lines?: string[];
   size?: "sm" | "lg";
 }) {
+  const logo = brand.logo;
+  if (logo?.src) {
+    return (
+      <span className={cn("block", className)}>
+        <AppImage
+          src={logo.src}
+          alt={logo.alt || brand.name}
+          decorative={logo.decorative}
+          width={size === "lg" ? 360 : 180}
+          height={size === "lg" ? 108 : 44}
+          className={cn(
+            "w-auto object-contain",
+            size === "lg"
+              ? "h-[clamp(2.6rem,5vw,4.2rem)]"
+              : "h-8 max-w-[10rem] sm:h-9",
+          )}
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       className={cn(
-        "block font-serif uppercase leading-[1.14] tracking-[0.02em]",
-        size === "sm" ? "text-[0.78rem] sm:text-[0.86rem]" : "text-[1.6rem] sm:text-[2rem]",
+        "block font-serif uppercase",
+        size === "lg"
+          ? "text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[0.95] tracking-[-0.035em]"
+          : "text-[0.78rem] leading-[1.14] tracking-[0.02em] sm:text-[0.86rem]",
         className,
       )}
     >
-      {lines.map((line) => (
-        <span key={line} className="block">
+      {brand.wordmarkLines.map((line, index) => (
+        <span key={`${line}-${index}`} className="block">
           {line}
         </span>
       ))}
-      <span className="sr-only">{site.brand.name}</span>
+      <span className="sr-only">{brand.name}</span>
     </span>
   );
 }

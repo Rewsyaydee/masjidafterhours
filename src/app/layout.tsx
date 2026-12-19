@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -17,12 +17,6 @@ const serif = Newsreader({
   display: "swap",
 });
 
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.seo.url),
   title: {
@@ -31,14 +25,7 @@ export const metadata: Metadata = {
   },
   description: site.seo.description,
   applicationName: site.brand.name,
-  keywords: [
-    "masjid",
-    "volunteer",
-    "youth",
-    "after hours",
-    "community",
-    "Malaysia",
-  ],
+  keywords: site.seo.keywords,
   openGraph: {
     type: "website",
     locale: "en_MY",
@@ -67,7 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${serif.variable} antialiased`}
     >
       <body>
         {/* Content is server-rendered; make sure reveals never hide it without JS. */}

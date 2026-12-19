@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "media:manifest": "node scripts/media-manifest.mjs",
+    "predev": "node scripts/media-manifest.mjs",
+    "prebuild": "node scripts/media-manifest.mjs",
+    "content:apply": "node scripts/apply-content.mjs",
+    "test:content": "node --test scripts/apply-content.test.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

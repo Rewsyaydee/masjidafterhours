@@ -1,8 +1,8 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
-import type { Cta } from "@/content";
-import { openTallyForm } from "@/lib/tally";
+import type { ResolvedCta } from "@/content";
+import { openTallyForm, preloadTally } from "@/lib/tally";
 
 /**
  * A link that stays a real link (works without JS, opens in a new tab) but
@@ -14,7 +14,7 @@ export function TallyCta({
   children,
   onClick,
 }: {
-  cta: Cta;
+  cta: ResolvedCta;
   className?: string;
   children?: ReactNode;
   onClick?: () => void;
@@ -32,6 +32,8 @@ export function TallyCta({
     <a
       href={cta.href}
       onClick={handleClick}
+      onPointerEnter={cta.tally ? preloadTally : undefined}
+      onFocus={cta.tally ? preloadTally : undefined}
       className={className}
       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >

@@ -1,11 +1,11 @@
 # Masjid After Hours Crew — website
 
-A single-page site for a volunteer-run masjid collective, plus a small content
-console behind a demo login.
+A single-page site for a volunteer-run masjid collective, plus a plain-language
+content console for the crew and a developer hand-off script.
 
-Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and no
-runtime dependencies beyond React. Everything is static — there is no database,
-no CMS and no server to maintain.
+Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and
+no runtime dependencies beyond React, GSAP and Lenis. Everything is static —
+there is no database, no CMS and no server to maintain.
 
 ---
 
@@ -26,18 +26,23 @@ Node 20+ is required.
 
 | Section | Anchor | What it does |
 | --- | --- | --- |
-| Hero | `#home` | Engraving band, headline, scroll cue, running ticker |
+| Hero | `#home` | Artwork band, headline, buttons, scroll cue, scrolling ticker |
 | About us | `#about` | Arch-framed plate, opening statement, mission / vision / purpose |
-| Art break | — | Full-bleed 1849 lithograph, white ink on blue |
-| Programmes | `#programmes` | The programme list; hover reveals a photograph, click opens the detail |
-| Join us | `#join` | The one blue panel: how joining works, Tally CTA, contact |
+| Art bands | — | Full-bleed artwork or photography strips with optional captions |
+| Programmes | `#programmes` | Programme list; hover reveals a photograph, click opens the detail |
+| Join us | `#join` | The blue panel: how joining works, sign-up CTA, contact, ghosted background photo |
 | The crew | `#crew` | Who does what, set as a plain register |
-| Voices | `#voices` | Three short quotes from people who kept coming back |
-| Art break | — | Full-bleed duotone photograph, the stair to the roof |
+| Voices | `#voices` | Short quotes from people who kept coming back |
 | Updates | `#updates` | Dated notices; click opens the full note |
-| Footer | — | Blue field, contact, navigation, credits, pencil strip |
+| Footer | — | Blue field, contact, navigation, credits, bottom artwork strip |
 
-Plus `/credits`, `/admin` (login) and `/admin/console` (content console).
+Plus `/credits`, `/admin` (login), `/admin/console` (content console),
+`/admin/preview` (draft preview, noindex), the 404 page, sitemap, robots and a
+generated Open Graph image.
+
+The home page order, hidden sections and extra sections are all driven by
+`src/content/site.json`. Every public page — home, credits, 404, header and
+footer — reads its words and images from that same file.
 
 ---
 
@@ -55,7 +60,7 @@ One ink, one paper, hairlines, no cards.
 **Type** — Newsreader 300 for display (uppercase, `-0.055em` tracking), Inter for
 body and labels, both served by `next/font`. Utility classes live in
 `src/app/globals.css`: `.mast`, `.statement`, `.label`, `.rule`, `.pill`,
-`.arch-crop`.
+`.arch-crop`, `.cta`, `.art-fade`.
 
 **Artwork** — the drawings and photographs are real 19th-century plates and
 CC-licensed photographs of Malaysian mosques, baked to a single blue ink in
@@ -67,81 +72,161 @@ of the reference site the design follows. See [Motion](#motion) below.
 
 ---
 
-## Editing content
+## Editing content — the client console
 
-**All copy lives in one file: [`src/content/site.ts`](src/content/site.ts).**
+Open `/admin` and sign in with the demo credentials in
+[`src/lib/admin/credentials.ts`](src/lib/admin/credentials.ts). The console
+lives at `/admin/console`.
 
-Nothing is hard-coded in components. Change a string, save, and the section
-updates. The file is grouped in the same order as the page:
+The client can edit, in plain language:
 
-```
-brand      → name, initials, tagline, logo path
-seo        → page title, description, canonical URL
-nav        → navigation labels + anchors
-hero       → eyebrow, headline lines, intro, buttons, image
-about      → story, mission / vision / purpose, plate
-programmes → section copy + the programme entries
-updates    → section copy + the notices
-join       → the blue panel: copy, steps, CTAs
-crew       → names and roles (sample data — replace it)
-voices     → the three quotes
-ticker     → the running line under the hero
-contact    → email, location, note
-footer     → tagline, note, legal line
-```
+- **Every section on the page:** hero words, buttons, artwork and scrolling
+  messages; About photo, caption, story and mission points; Programmes and
+  their pop-up sheets; Join us panel, steps, buttons and background photo;
+  Crew, Voices, Updates and every Art band.
+- **Every image and media slot:** upload a new image (JPG, PNG or WebP up to
+  20MB) or pick an existing website image, then describe it for screen readers
+  or mark it as decoration. The browser automatically resizes and compresses
+  uploads (roughly 2000px on the long edge, aiming for under 500KB), so the
+  client never has to think about pixel sizes. A visual crop control sets the
+  focal point; simple presets (Centre, Top, Bottom, Left, Right) work without a
+  mouse drag.
+- **Hero artwork specifically:** it is its own band above the headline, never
+  behind the text. Replace it with any photo, choose Small / Medium / Large,
+  and optionally turn on a soft fade-to-paper edge. No hard-coded file path or
+  blend mode is involved.
+- **Sections:** the **Page sections** screen lists every block in page order.
+  Main sections can be shown/hidden and reordered. Art bands and any added
+  sections can also be duplicated or removed. The **Add a section** library
+  offers Text, Photo gallery, Image, Quote, Call to action and Art band. Every
+  added section has sensible fields, accessible output and the site's design
+  and motion.
+- **Shared parts:** Header menu links and button, Footer words and artwork,
+  Site details (brand, logo, browser/Google/social text, contact details),
+  the Credits page and the 404 page.
 
-Types for every field are in [`src/content/types.ts`](src/content/types.ts), so
-the editor underlines a mistake before it reaches production.
+Working rules:
 
-### Headline lines
+- Edits save automatically on this device: the content draft lives in
+  IndexedDB (`mah-admin`), uploaded image blobs live in the same database, and
+  a small preview cache lives in `localStorage`. Nothing is written to the live
+  website from the console.
+- **Preview website** opens `/admin/preview` in the same tab and renders the
+  real public components with the current draft, including new, hidden and
+  uploaded images. Use **Back to editor** to return. It is marked “Preview only
+  — not live yet”, is noindex, and is not in the sitemap.
+- **Download changes for developer** validates the draft and downloads one
+  self-contained hand-off file,
+  `masjid-after-hours-changes-YYYY-MM-DD.json`, containing the content and
+  every uploaded image still in use. Send that file to the developer to publish.
+- **Start over from live site** clears the device's draft and uploads after a
+  confirmation, restoring the published content.
+- Old drafts saved under `mah.content.v1` (the earlier copy-only console) are
+  migrated automatically on first load, keeping edits and clearing the legacy
+  copy after a successful migration.
 
-`hero.title` and `join.title` are arrays — one entry per line:
+### Image picker library
 
-```ts
-title: [
-  { text: "The masjid is still" },
-  { text: "awake.", accent: true },   // accent = italic
-  { text: "So are we." },
-],
-```
-
-### Adding a programme
-
-Copy an entry in `programmes.items` and change the values:
-
-```ts
-{
-  id: "friday-tea",                  // unique, used as the React key
-  title: "Friday Tea",
-  category: "community",             // circles | service | community | ramadan
-  summary: "One line, shown in the list.",
-  detail: "The longer note, shown when the row is opened.",
-  image: { src: "/photos/mosque-water.jpg", alt: "Describe the photo" },
-  status: "Every other Friday",      // honest status — no invented dates
-}
-```
+`src/content/media-library.json` lists the existing files under `public/art`,
+`public/photos` and `public/images` so the client can pick them visually
+instead of typing a path. It is regenerated automatically before `npm run dev`
+and `npm run build` by `scripts/media-manifest.mjs`, and can also be run
+directly with `npm run media:manifest`.
 
 ---
 
-## Images
+## Publishing changes — the developer
 
-Photographs are referenced by public path:
+The client sends the downloaded `masjid-after-hours-changes-*.json` file.
 
-```ts
-image: {
-  src: "/photos/arcade-pink.jpg",
-  alt: "A run of pointed arches along a mosque arcade",
-  focal: "center",
-},
+```bash
+# 1. Check the file and see what would change (writes nothing)
+npm run content:apply -- path/to/masjid-after-hours-changes-2026-12-19.json --dry-run
+
+# 2. Apply it to the repo
+npm run content:apply -- path/to/masjid-after-hours-changes-2026-12-19.json
+
+# 3. Review, verify, then commit and push as usual (Vercel deploys on push)
+git diff
+npm run test:content
+npm run lint
+npm run build
+git add src/content/site.json public/images/uploads
+git commit -m "content: publish client updates"
+git push
 ```
 
-Leave `src` empty and a designed placeholder is rendered instead — no broken
-image icons, ever.
+What `content:apply` does:
 
-**Guidelines:** at least 1500px wide, under ~600KB, JPG. Next.js serves AVIF/WebP
-and handles sizing.
+- Validates the hand-off format, content shape, section IDs/anchors, button and
+  nav targets, image descriptions and embedded image data. Invalid files are
+  rejected with a list of plain errors and nothing is written.
+- Writes the canonical content to `src/content/site.json`.
+- Saves referenced uploaded images to `public/images/uploads/<uploadId>.<ext>`
+  and rewrites those image references to their public paths.
+- Ignores unreferenced uploads, is safe to run twice with the same file
+  (idempotent), supports `--root <folder>` for applying to another copy, and
+  refuses to overwrite an existing upload file with different bytes.
+- Never talks to the network and never publishes automatically. The developer
+  remains the one who commits and pushes.
 
-### Replacing the artwork
+If credits or attributions changed, also update [`CREDITS.md`](CREDITS.md) and
+the `design/engravings/` originals as appropriate. Run
+`npm run media:manifest` or any dev/build command to refresh the image library
+with newly applied uploads.
+
+Tests for the apply tool live in `scripts/apply-content.test.mjs` and use
+Node's built-in test runner:
+
+```bash
+npm run test:content
+```
+
+They cover valid packages, dry runs, idempotent re-runs, shared uploads,
+corrupt packages, duplicate IDs/anchors, missing descriptions and refusal to
+overwrite different files.
+
+### Content model
+
+- Canonical published data: [`src/content/site.json`](src/content/site.json).
+  [`src/content/site.ts`](src/content/site.ts) imports it and gives components a
+  typed `site` object; [`src/content/types.ts`](src/content/types.ts) is the
+  source of truth for the shape.
+- Top-level fields: `version`, `brand`, `seo`, `nav`, `header`, `contact`,
+  `footer`, `sections[]`, `creditsPage`, `notFoundPage`.
+- `sections` is an ordered list. Each section has `id` (internal, used by
+  buttons and nav), `anchor` (DOM id / URL hash), optional `hidden`, `type` and
+  `data`.
+- Core section types (unique, hide/reorder only): `hero`, `about`,
+  `programmes`, `join`, `crew`, `voices`, `updates`. Hero must stay first.
+- Prebuilt library (add/duplicate/reorder/hide/delete): `artBand`, `text`,
+  `image`, `gallery`, `quote`, `cta`.
+- Buttons store `{ label, action, target, note? }`. `action` is `tally` (opens
+  the sign-up form at `target`), `section` (`target` is a section id, resolved
+  to its anchor) or `url`. Nav items use the same idea with `section` or `url`.
+- Images store `{ src, alt, decorative?, focal?: { x, y }, uploadId? }`.
+  `uploadId` exists only in admin drafts/hand-off files; `content:apply`
+  rewrites it to a public `src` path.
+
+The old flat `site.ts` data shape is gone. The default `site.json` reproduces
+the previous published page, section order, anchors and copy.
+
+---
+
+## Images and artwork
+
+- Existing artwork and photographs: `public/art/` and `public/photos/`.
+- Client uploads after applying a hand-off file: `public/images/uploads/`.
+  These files are committed alongside `src/content/site.json`.
+- The admin references uploaded images by a draft `uploadId`; previews resolve
+  that id to a browser blob URL, while the published site uses the optimized
+  public path. Uploaded images are automatically stored and exported only when
+  still referenced.
+- `focal` is a percentage point (0–100) mapped to CSS `object-position`.
+- Leave an image empty to show the designed placeholder (no broken image
+  icons). Existing core sections ship with real images as defaults.
+
+### Replacing baked artwork at the source
 
 The baked plates are generated, not hand-edited. Originals live in
 `design/engravings/`; the pipeline is `design/bake.js`:
@@ -155,20 +240,16 @@ crop → duotone → level → JPEG-steps, and writes `public/art/*.jpg` and
 `public/photos/*.jpg`. Playwright is a dev tool only — it is not a dependency of
 the app and nothing in the build needs it.
 
-To use a different drawing or photograph, drop the new original into
-`design/engravings/`, add a line to the `JOBS` table at the top of `bake.js`, and
-re-run it.
+Most day-to-day changes should go through the admin console's image picker
+instead. The bake pipeline remains for creating new baked plates from source
+originals.
 
-### Replacing the logo
+### Logo
 
-The real mark is still being designed, so the site ships a text wordmark set in
-Newsreader — three lines, defined once in
-[`src/components/site/wordmark.tsx`](src/components/site/wordmark.tsx) and used
-in the header, footer and 404 page.
-
-Replace that component with an `<Image>` of the real logo and every instance
-changes with it. `brand.logoSrc` is kept in the content file for a future
-file-based logo.
+The site ships with a stacked text wordmark (three lines from
+`brand.wordmarkLines`). Uploading or choosing a logo in **Site details** sets
+`brand.logo` and replaces the text wordmark in the header, footer, credits page
+and 404 page. Clearing the logo falls back to the text wordmark automatically.
 
 ---
 
@@ -176,44 +257,32 @@ file-based logo.
 
 Registration is on hold, so the site uses the Tally form as a popup:
 
-- URL: `https://tally.so/r/VLd5WJ`
-- Configured in `src/content/site.ts` as `hero.primaryCta` / `join.primaryCta`
+- URL: `https://tally.so/r/VLd5WJ` (stored as the target of buttons whose
+  action is “Opens the sign-up form”)
 - `src/lib/tally.ts` loads the Tally embed script on first click and calls
   `Tally.openPopup()`
 - The button is still a real `<a href>`, so if the script is blocked or slow the
   form opens in a new tab instead
 
-Swap the URL in one place when the real registration form is ready.
+To change the form link, edit it on the relevant button(s) in the admin console
+(Header, Hero, Join us, Programmes pop-up) or in `src/content/site.json`.
 
 ---
 
-## Admin console (demo)
+## Admin console security (demo only)
 
-- `/admin` — login
-- `/admin/console` — copy, programmes, updates, media and export
+> **⚠️ This is not secure authentication.** The demo credentials are compiled
+> into the client bundle and the session is a `sessionStorage` flag. It keeps a
+> visitor out of the console; it does not protect anything. Do not put
+> confidential information behind it. The console has no backend, so it cannot
+> write to the live site or read other people's data. Before this is used for
+> real authentication, replace the gate with a real provider (Vercel password
+> protection, Auth0, Clerk, or server-side sessions).
 
-**Credentials:** `admin123` / `buildwebsitewithsyedi`
-
-### ⚠️ This is not secure authentication
-
-The credentials are compiled into the client bundle and the session is a
-`sessionStorage` flag. It keeps a visitor out of the console; it does not protect
-anything. Do not put confidential information behind it. Before this is used for
-real, replace the gate with a real provider (Vercel password protection, Auth0,
-Clerk, or Next.js middleware with server-side sessions).
-
-`/admin` is disallowed in `robots.txt` and carries `noindex`.
-
-### How the console works
-
-- Edits are held in `localStorage` (key `mah.content.draft`) — a draft, never a
-  live write
-- "Published copy" discards the draft; "Reset" clears everything
-- **Export** downloads `masjid-after-hours-content.json`
-- A developer pastes those values into `src/content/site.ts` and redeploys
-
-The console is intentionally modular: `src/components/admin/tabs/*` is one file
-per tab, and every field is described in `src/components/admin/field.tsx`.
+`/admin` (and `/admin/preview`) are disallowed in `robots.txt` and carry
+`noindex`. The preview route is also guarded by the same demo session check.
+The hand-off flow is intentionally developer-published: the client's browser
+never holds deployment or repository credentials.
 
 ---
 
@@ -222,60 +291,49 @@ per tab, and every field is described in `src/components/admin/field.tsx`.
 ```
 src/
 ├─ app/
-│  ├─ layout.tsx            fonts, metadata, global styles
-│  ├─ page.tsx              the public single page
-│  ├─ globals.css           design tokens + utility classes
-│  ├─ not-found.tsx
-│  ├─ credits/page.tsx      image and type attribution
+│  ├─ layout.tsx              fonts, metadata from site.json, global styles
+│  ├─ page.tsx                home page: header, section renderer, footer, motion
+│  ├─ globals.css             design tokens, utility classes, artwork fade
+│  ├─ not-found.tsx           editable 404 page
+│  ├─ credits/page.tsx        editable credits page
 │  ├─ icon.svg
 │  ├─ robots.ts / sitemap.ts / opengraph-image.tsx
 │  └─ admin/
-│     ├─ layout.tsx         noindex metadata
-│     ├─ page.tsx           login
-│     └─ console/           the content console
+│     ├─ layout.tsx           noindex metadata
+│     ├─ page.tsx             login
+│     ├─ console/             content console (session guarded)
+│     └─ preview/             draft preview using the public components
 ├─ components/
-│  ├─ site/                 header, footer, wordmark, ticker, plate
-│  ├─ motion/               the GSAP + Lenis scroll layer
-│  ├─ sections/             hero, about, art-band, programmes, join-cta, crew,
-│  │                        voices, updates
-│  ├─ media/                next/image wrapper + designed placeholder art
-│  └─ admin/                console UI, one file per tab
-├─ content/                 all copy, typed — site.ts, types.ts, credits.ts
-└─ lib/                     cn, tally, admin helpers
+│  ├─ site/                   header, footer, wordmark, ticker, plate, modal, CTA
+│  ├─ motion/                 GSAP + Lenis scroll layer and text split
+│  ├─ sections/               core sections + prebuilt editable sections
+│  ├─ page/section-renderer.tsx  shared ordered renderer for public + preview
+│  ├─ media/                  AppImage (blob-safe next/image), Media, placeholder art
+│  └─ admin/                  console shell, editors, field controls, image picker
+├─ content/
+│  ├─ types.ts                typed content model
+│  ├─ site.json               canonical published content
+│  ├─ site.ts                 typed `site` export
+│  ├─ index.ts                content entry point
+│  └─ media-library.json      generated list of existing images for the picker
+├─ lib/
+│  ├─ admin/                  IndexedDB stores, image processing, migration,
+│  │                          hand-off builder, draft validation, draft hook
+│  ├─ content/                link/button resolvers, media helpers, defaults, mutations
+│  ├─ tally.ts                Tally popup loader
+│  └─ cn.ts
+scripts/
+├─ apply-content.mjs          developer hand-off apply command
+├─ apply-content.test.mjs     Node test suite for the apply tool
+└─ media-manifest.mjs         regenerates media-library.json from public/
 design/
-├─ engravings/              original drawings and photographs
-└─ bake.js                  artwork pipeline (dev only)
+├─ engravings/                original drawings and photographs
+└─ bake.js                    artwork pipeline (dev only)
 public/
-├─ art/                     baked plates
-└─ photos/                  baked duotone photographs
+├─ art/                       baked plates
+├─ photos/                    baked duotone photographs
+└─ images/uploads/            created by content:apply for client uploads
 ```
-
----
-
-## Deployment (Vercel)
-
-The project is connected to the GitHub repo, so **Vercel deploys on push** — no
-CLI needed for everyday work:
-
-| Push to | Result |
-| --- | --- |
-| `main` | production — `https://masjid-after-hours.vercel.app` |
-| any other branch | a preview deployment for that branch |
-
-```bash
-npx vercel          # manual preview deployment, if ever needed
-npx vercel --prod   # manual production deployment
-```
-
-The project link is cached in `.vercel/project.json`; the live connection lives in
-the Vercel dashboard (project → Settings → Git). Keep `seo.url` in
-`src/content/site.ts` aligned with the domain that is actually live, so canonical
-and Open Graph links stay correct.
-
-**Branches:** `main` is the current site (v2) and what production builds.
-`redesign/v2` is the same commit, kept as the name the redesign was reviewed
-under. The original v1 site is not on a branch — it is still redeployable from
-Vercel's deployment list if anything should ever be rolled back.
 
 ---
 
@@ -296,9 +354,9 @@ is MIT licensed, which keeps the project free of recurring costs.
 | Smooth scroll, gliding anchors | whole page | Lenis, driven by `gsap.ticker` |
 | Band settles, headline assembles | hero | one intro timeline, characters at `stagger 0.022` |
 | Headings fill in from pale ink | every section title | words scrubbed from `opacity .14` to `1` |
-| Paragraphs, lists, rows rise in | about, programmes, crew, updates, footer | `y` + `opacity`, reversing on the way back up |
-| Engraving bands close like a curtain | the two art breaks | two clipped halves sliding from ±18 %, then a slow parallax |
-| Blue panel arrives | join us | scale `0.965` → `1` |
+| Paragraphs, lists, rows rise in | about, programmes, crew, updates, prebuilt sections, footer | `y` + `opacity`, reversing on the way back up |
+| Artwork bands close like a curtain | art bands, band-layout image sections, footer plate | two clipped halves sliding from ±18 %, then a slow parallax |
+| Blue panels arrive | join us, blue call-to-action | scale `0.965` → `1` |
 | Header leaves, then returns | sticky header | `yPercent` −120 on the way down, 0 on the way up |
 
 **Declaring motion in markup.** Sections stay server components; they opt in with
@@ -310,11 +368,12 @@ a data attribute and the motion layer does the rest.
 | `data-mo="rise"` | fades and lifts one block |
 | `data-mo="stagger"` | lifts the element's children, one after another |
 | `data-mo="rows"` | the same, tuned for long registers |
-| `data-mo="plate"` | curtain + parallax for an engraving band |
-| `data-mo="cta"` | the arrival scale for the blue panel |
+| `data-mo="plate"` | curtain + parallax for an artwork band |
+| `data-mo="cta"` | the arrival scale for blue panels |
 
 The hero is the exception: it uses `.hero-line` for the characters and
-`data-mo="hero-plate"` / `hero-fade` for the plate and eyebrow.
+`data-mo="hero-plate"` / `data-mo="hero-fade"` for the artwork and copy. The
+layer tolerates hidden sections (for example a hidden hero or no art bands).
 
 **Two rules to keep**
 
@@ -335,21 +394,52 @@ complete. The same is true if JavaScript never arrives.
 
 - Semantic landmarks, one `h1`, visible focus rings, skip link
 - `aria-expanded` / `aria-controls` on the mobile menu; Escape closes overlays
+- Images carry an editable description or are explicitly marked decorative;
+  audit the live content from the admin validation before downloading changes
 - All motion is disabled under `prefers-reduced-motion`, and the page is legible
   without JavaScript at all
-- Images go through `next/image` (AVIF/WebP, lazy by default, hero prioritised)
+- Images go through `next/image` (AVIF/WebP, lazy by default, hero prioritised);
+  admin blob previews render unoptimised through the shared `AppImage` wrapper
 - Fonts are self-hosted through `next/font` — no third-party request, no layout
   shift
 - Two motion dependencies only (GSAP, Lenis) — no UI kit, no icon library
+- The admin console is keyboard-operable, labelled and usable from 375px up
+
+---
+
+## Deployment (Vercel)
+
+The project is connected to the GitHub repo, so **Vercel deploys on push** — no
+CLI needed for everyday work:
+
+| Push to | Result |
+| --- | --- |
+| `main` | production — `https://masjid-after-hours.vercel.app` |
+| any other branch | a preview deployment for that branch |
+
+```bash
+npx vercel          # manual preview deployment, if ever needed
+npx vercel --prod   # manual production deployment
+```
+
+Keep `seo.url` in `src/content/site.json` aligned with the domain that is
+actually live, so canonical and Open Graph links stay correct. The client can
+edit it under **Site details**; the admin validation checks it starts with
+`https://`.
+
+**Branches:** `main` is the current site and what production builds.
 
 ---
 
 ## Scope
 
-Included: one-page responsive site, programme list with detail sheets, notice
-list with readable notes, contact links, a credits page, demo admin console,
-Vercel deployment.
+Included: one-page responsive site with editable ordered sections and prebuilt
+section library, programme and notice pop-ups, contact links, editable credits
+and 404 pages, plain-language admin console with browser-local drafts, image
+upload/resize/compression/crop, draft preview, single-file hand-off, developer
+apply command with tests, accessibility, reduced-motion support, Vercel
+deployment.
 
-Not included: database, real authentication, CMS, dynamic publishing, member
-records, payments, custom domain. Registration is intentionally a placeholder
-that opens the Tally form.
+Not included: database, real authentication, live publishing from the browser,
+rich-text/HTML page builder, new arbitrary pages, member records, payments,
+custom domain. Registration intentionally opens the Tally form.

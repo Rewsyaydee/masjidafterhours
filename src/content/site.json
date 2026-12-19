@@ -1,0 +1,709 @@
+{
+  "version": 2,
+  "brand": {
+    "name": "Masjid After Hours Crew",
+    "shortName": "MAH Crew",
+    "initials": "MH",
+    "tagline": "The hours after everyone leaves.",
+    "wordmarkLines": [
+      "Masjid",
+      "After Hours",
+      "Crew"
+    ],
+    "logo": {
+      "src": "",
+      "alt": "",
+      "decorative": false,
+      "focal": {
+        "x": 50,
+        "y": 50
+      }
+    }
+  },
+  "seo": {
+    "title": "Masjid After Hours Crew — Still here, after hours",
+    "description": "A volunteer crew keeping the masjid alive after the last prayer. Late circles, quiet service and company for anyone still awake. Ages 18–45.",
+    "url": "https://masjid-after-hours.vercel.app",
+    "keywords": [
+      "masjid",
+      "volunteer",
+      "youth",
+      "after hours",
+      "community",
+      "Malaysia"
+    ],
+    "ogHeadline": "The masjid is still awake. So are we."
+  },
+  "nav": [
+    {
+      "id": "nav-1",
+      "label": "Home",
+      "action": "section",
+      "target": "hero"
+    },
+    {
+      "id": "nav-2",
+      "label": "About",
+      "action": "section",
+      "target": "about"
+    },
+    {
+      "id": "nav-3",
+      "label": "Programmes",
+      "action": "section",
+      "target": "programmes"
+    },
+    {
+      "id": "nav-4",
+      "label": "Join us",
+      "action": "section",
+      "target": "join"
+    },
+    {
+      "id": "nav-5",
+      "label": "Updates",
+      "action": "section",
+      "target": "updates"
+    }
+  ],
+  "header": {
+    "cta": {
+      "label": "Volunteer",
+      "action": "tally",
+      "target": "https://tally.so/r/VLd5WJ"
+    },
+    "primaryNavLabel": "Primary",
+    "mobileNavLabel": "Mobile",
+    "openMenuLabel": "Open menu",
+    "closeMenuLabel": "Close menu",
+    "skipToContentLabel": "Skip to content"
+  },
+  "contact": {
+    "email": "masjidafterhourscrew@gmail.com",
+    "location": "Kuala Lumpur, Malaysia",
+    "note": "Email is the fastest way to reach the crew. We read everything ourselves."
+  },
+  "footer": {
+    "tagline": "A volunteer crew, still at the masjid.",
+    "note": "Built by the crew. Updated by hand.",
+    "legal": "© 2026 Masjid After Hours Crew. All rights reserved.",
+    "goToLabel": "Go to",
+    "contactLabel": "Say hello",
+    "creditsLabel": "Credits",
+    "art": {
+      "src": "/art/cairo-panorama.jpg",
+      "alt": "",
+      "decorative": true,
+      "focal": {
+        "x": 50,
+        "y": 26
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "anchor": "home",
+      "data": {
+        "eyebrow": "Volunteer-led · After hours",
+        "title": [
+          {
+            "text": "The masjid is still"
+          },
+          {
+            "text": "awake.",
+            "accent": true
+          },
+          {
+            "text": "So are we."
+          }
+        ],
+        "lead": "Masjid After Hours Crew is a volunteer collective keeping the masjid warm after the last prayer — late circles, quiet service, and company for anyone still awake.",
+        "primaryCta": {
+          "label": "Become a volunteer",
+          "action": "tally",
+          "target": "https://tally.so/r/VLd5WJ"
+        },
+        "secondaryCta": {
+          "label": "See our programmes",
+          "action": "section",
+          "target": "programmes"
+        },
+        "microPoints": [
+          "Ages 18–45",
+          "No experience needed",
+          "Just show up"
+        ],
+        "art": {
+          "image": {
+            "src": "/art/ibn-tulun.jpg",
+            "alt": "",
+            "decorative": true,
+            "focal": {
+              "x": 50,
+              "y": 62
+            }
+          },
+          "height": "small",
+          "fade": false
+        },
+        "ticker": [
+          {
+            "text": "Newcomer welcome night — second Friday, after Isha"
+          },
+          {
+            "text": "Clean-up day — Sunday, 8am, bring gloves"
+          },
+          {
+            "text": "Ramadan prep starts soon — join the list"
+          },
+          {
+            "text": "The tea is always too strong. That is the point."
+          }
+        ],
+        "scrollAriaLabel": "Scroll to about"
+      }
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "anchor": "about",
+      "data": {
+        "eyebrow": "01 — About us",
+        "title": "A small crew with one habit: showing up.",
+        "lead": "We started because the masjid felt quiet after Isha. Not empty — quiet. There is a difference, and we wanted to close it.",
+        "body": [
+          "Masjid After Hours Crew is a volunteer-run collective of students, fresh graduates and young professionals who spend their evenings at the masjid. Not always praying. Sometimes just being there — setting up chairs, brewing too much tea, running circles that go on longer than planned, making sure nobody leaves without knowing someone's name.",
+          "We are not an organisation with a big office or a big budget. We are a group chat that keeps its promises. Everything we run is built by people with classes in the morning who still show up at night."
+        ],
+        "image": {
+          "src": "/art/bulaq.jpg",
+          "alt": "Pencil study of a mosque in Bulaq, drawn in the 19th century",
+          "decorative": false,
+          "focal": {
+            "x": 50,
+            "y": 55
+          }
+        },
+        "imageCaption": "Mosque at Bulaq · drawn c. 1830",
+        "tenets": [
+          {
+            "label": "01 — Mission",
+            "body": "To make the masjid feel like the easiest place in the world to walk into — at any hour, in any state."
+          },
+          {
+            "label": "02 — Vision",
+            "body": "A generation that treats the masjid as a second home, not a formality."
+          },
+          {
+            "label": "03 — Purpose",
+            "body": "To turn quiet hours into shared ones, through service, company and consistency."
+          }
+        ]
+      }
+    },
+    {
+      "id": "art-band-1",
+      "type": "artBand",
+      "anchor": "art-1",
+      "data": {
+        "image": {
+          "src": "/art/sultan-hassan-plate.jpg",
+          "alt": "",
+          "decorative": true,
+          "focal": {
+            "x": 50,
+            "y": 46
+          }
+        },
+        "caption": "The courtyard of Sultan Hassan · lithograph, 1849",
+        "height": "medium",
+        "fade": false
+      }
+    },
+    {
+      "id": "programmes",
+      "type": "programmes",
+      "anchor": "programmes",
+      "data": {
+        "eyebrow": "02 — Programmes",
+        "title": "What the crew gets up to.",
+        "lead": "The handful of things we keep coming back to. Photographs and recaps are on their way — for now, here is the shape of each one.",
+        "filterAriaLabel": "Filter programmes",
+        "filters": [
+          {
+            "id": "all",
+            "label": "All"
+          },
+          {
+            "id": "circles",
+            "label": "Circles"
+          },
+          {
+            "id": "service",
+            "label": "Service"
+          },
+          {
+            "id": "community",
+            "label": "Community"
+          },
+          {
+            "id": "ramadan",
+            "label": "Ramadan"
+          }
+        ],
+        "items": [
+          {
+            "id": "after-isha-circles",
+            "title": "After Isha Circles",
+            "category": "circles",
+            "summary": "Tea, a mat, and a conversation that outlives the adhan. Small groups, no microphone, no pressure to speak.",
+            "detail": "A short reminder, then the floor opens. Usually someone stays back long after everyone else has gone home — that is the whole point.",
+            "image": {
+              "src": "/photos/dome-lattice.jpg",
+              "alt": "The underside of a mosque dome, its latticework lit from below",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          },
+          {
+            "id": "masjid-clean-up-days",
+            "title": "Masjid Clean-Up Days",
+            "category": "service",
+            "summary": "Sweeping, wiping, sorting, stacking. The unglamorous work that keeps a masjid welcoming.",
+            "detail": "We show up with gloves and too many brooms. Nobody takes a photo of the mop, and that is fine.",
+            "image": {
+              "src": "/photos/arcade-pink.jpg",
+              "alt": "A run of pointed arches along a mosque arcade",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          },
+          {
+            "id": "ramadan-nights",
+            "title": "Ramadan Nights",
+            "category": "ramadan",
+            "summary": "Ifthar prep, tahajjud company and a kitchen that never really closes.",
+            "detail": "Cooking, serving, washing up, sitting with whoever is still there at 3am. The most tired and most alive we get all year.",
+            "image": {
+              "src": "/photos/arch-stair.jpg",
+              "alt": "A stairway climbing through a marble arch",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          },
+          {
+            "id": "newcomer-welcome-nights",
+            "title": "Newcomer Welcome Nights",
+            "category": "community",
+            "summary": "For anyone who has ever stood at the door unsure whether to come in. Someone meets you at the entrance.",
+            "detail": "No introductions to the room, no being asked to share. Just a name, a cup of tea, and someone to sit next to.",
+            "image": {
+              "src": "/photos/entrance-people.jpg",
+              "alt": "People arriving at a mosque entrance in the late afternoon",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          },
+          {
+            "id": "youth-qiyam",
+            "title": "Youth Qiyam",
+            "category": "circles",
+            "summary": "An overnight stay for students: short reminders, long conversations, and breakfast at six.",
+            "detail": "Mats out, shoes in a pile, someone always forgets a phone charger. Ends with roti canai and a lot of yawning.",
+            "image": {
+              "src": "/photos/mosque-water.jpg",
+              "alt": "A mosque reflected in still water at dusk",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          },
+          {
+            "id": "food-and-company",
+            "title": "Food & Company",
+            "category": "community",
+            "summary": "We cook too much on purpose. Whatever is left goes to whoever needs it.",
+            "detail": "A pot of something, a table that keeps growing, and containers going out the door at the end of the night.",
+            "image": {
+              "src": "/photos/dome-symmetry.jpg",
+              "alt": "The dome above a prayer hall, photographed from directly below",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "status": "Recap coming soon"
+          }
+        ],
+        "registerCta": {
+          "label": "Register interest",
+          "action": "tally",
+          "target": "https://tally.so/r/VLd5WJ"
+        },
+        "closeLabel": "Close"
+      }
+    },
+    {
+      "id": "join",
+      "type": "join",
+      "anchor": "join",
+      "data": {
+        "eyebrow": "03 — Join us",
+        "title": [
+          {
+            "text": "Come for one night."
+          },
+          {
+            "text": "Stay for the crew.",
+            "accent": true
+          }
+        ],
+        "lead": "Registration is on hold while we finish setting things up. Put your name on the interest list and we will reach out the moment it opens — no commitment, no interview.",
+        "primaryCta": {
+          "label": "Open interest form",
+          "action": "tally",
+          "target": "https://tally.so/r/VLd5WJ",
+          "note": "Opens the registration form in a popup"
+        },
+        "secondaryCta": {
+          "label": "Email the crew",
+          "action": "url",
+          "target": "mailto:masjidafterhourscrew@gmail.com?subject=Hello%20from%20the%20website"
+        },
+        "badge": "Registration opens soon",
+        "formNote": "Fields shown for preview only. The live form is being finalised and will collect the same four details.",
+        "steps": [
+          {
+            "title": "Put your name down",
+            "body": "One short form. Four fields. Under a minute."
+          },
+          {
+            "title": "We get in touch",
+            "body": "A real person from the crew messages you — no automated sequence."
+          },
+          {
+            "title": "Come to one session",
+            "body": "Turn up, help out, leave whenever. Nothing is signed."
+          }
+        ],
+        "image": {
+          "src": "/photos/dome-symmetry.jpg",
+          "alt": "",
+          "decorative": true,
+          "focal": {
+            "x": 50,
+            "y": 45
+          }
+        }
+      }
+    },
+    {
+      "id": "crew",
+      "type": "crew",
+      "anchor": "crew",
+      "data": {
+        "eyebrow": "04 — The crew",
+        "title": "A handful of people who kept showing up.",
+        "lead": "No committee, no titles on the door. Everyone here started by turning up to one thing and staying for the next.",
+        "items": [
+          {
+            "name": "Amir Hakim",
+            "role": "Coordinates the after-Isha circles"
+          },
+          {
+            "name": "Nadia Rahman",
+            "role": "Keeps the calendar, the group chat and everyone's names straight"
+          },
+          {
+            "name": "Yusuf Ismail",
+            "role": "Clean-up days, logistics, the van"
+          },
+          {
+            "name": "Sarah Tan",
+            "role": "Welcome nights — usually the first person at the door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "voices",
+      "type": "voices",
+      "anchor": "voices",
+      "data": {
+        "eyebrow": "05 — Voices",
+        "lead": "Nothing here is a testimonial we asked for. It is what people said on the way out.",
+        "items": [
+          {
+            "quote": "I came for one night and stayed for the whole month.",
+            "name": "Aisyah",
+            "detail": "First-timer, 2025"
+          },
+          {
+            "quote": "Nobody asked me to sign anything. Someone just handed me a cup of tea.",
+            "name": "Daniel",
+            "detail": "Volunteer since 2024"
+          },
+          {
+            "quote": "It is the only place I know where being early or late does not matter.",
+            "name": "Hakim",
+            "detail": "Student, comes after class"
+          }
+        ]
+      }
+    },
+    {
+      "id": "art-band-2",
+      "type": "artBand",
+      "anchor": "art-2",
+      "data": {
+        "image": {
+          "src": "/photos/arch-stair.jpg",
+          "alt": "",
+          "decorative": true,
+          "focal": {
+            "x": 50,
+            "y": 40
+          }
+        },
+        "caption": "The stair to the roof, half an hour after Isha",
+        "height": "medium",
+        "fade": false
+      }
+    },
+    {
+      "id": "updates",
+      "type": "updates",
+      "anchor": "updates",
+      "data": {
+        "eyebrow": "06 — Updates",
+        "title": "Notes from the crew.",
+        "lead": "Essays, quiet reflections and behind-the-scenes notes. These are sample posts for now — the real ones are being written.",
+        "items": [
+          {
+            "id": "why-we-started-staying-back",
+            "title": "Why we started staying back after Isha",
+            "kind": "Essay",
+            "date": "2026-11-12",
+            "excerpt": "It was never a plan. A few of us just kept not leaving, and eventually the masjid noticed.",
+            "image": {
+              "src": "/photos/entrance-people.jpg",
+              "alt": "People arriving at a mosque entrance in the late afternoon",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "sample": true
+          },
+          {
+            "id": "what-a-clean-up-day-looks-like",
+            "title": "What a clean-up day actually looks like",
+            "kind": "Notes",
+            "date": "2026-10-28",
+            "excerpt": "Six brooms, one broken vacuum, and a storeroom nobody had opened in years. A short field report.",
+            "image": {
+              "src": "/photos/arcade-pink.jpg",
+              "alt": "A run of pointed arches along a mosque arcade",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "sample": true
+          },
+          {
+            "id": "the-person-at-the-door",
+            "title": "The person at the door",
+            "kind": "Reflection",
+            "date": "2026-10-09",
+            "excerpt": "On the ten seconds before someone decides whether to come in, and why they matter more than the programme.",
+            "image": {
+              "src": "/photos/arch-stair.jpg",
+              "alt": "A stairway climbing through a marble arch",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "sample": true
+          },
+          {
+            "id": "building-a-crew-not-a-committee",
+            "title": "Building a crew, not a committee",
+            "kind": "Behind the scenes",
+            "date": "2026-09-21",
+            "excerpt": "Fewer meetings, more mats on the floor. What we changed after our first month of running things.",
+            "image": {
+              "src": "/photos/mosque-water.jpg",
+              "alt": "A mosque reflected in still water at dusk",
+              "decorative": false,
+              "focal": {
+                "x": 50,
+                "y": 50
+              }
+            },
+            "sample": true
+          }
+        ],
+        "cta": {
+          "label": "Get updates by email",
+          "action": "url",
+          "target": "mailto:masjidafterhourscrew@gmail.com?subject=Please%20add%20me%20to%20the%20updates%20list"
+        },
+        "sampleNote": "Sample note — replace before launch",
+        "closeLabel": "Close"
+      }
+    }
+  ],
+  "creditsPage": {
+    "metaTitle": "Credits",
+    "metaDescription": "Photography, drawings and type used on the Masjid After Hours Crew site.",
+    "eyebrow": "Credits",
+    "title": "Drawings and photographs",
+    "intro": "The pencil studies are by Friedrich Maximilian Hessemer, drawn in Cairo in 1829–1830 and held by the Städel Museum. The lithograph is by David Roberts, printed by Louis Haghe in 1849. The photographs are the work of the people named below. Everything is public domain or openly licensed; none of it is AI-generated.",
+    "backLabel": "Back to the masjid",
+    "licenceLinkLabel": "licence",
+    "entries": [
+      {
+        "id": "credit-1",
+        "title": "Die Ibn-Ṭūlūn-Moschee in Kairo",
+        "maker": "Friedrich Maximilian Hessemer",
+        "date": "3 January 1830",
+        "licence": "Public domain (PDM)",
+        "source": "Städel Museum, Frankfurt am Main",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Die_Ibn-%C8%9A%C5%ABl%C5%ABn-Moschee_in_Kairo_(SM_5114z).png",
+        "note": "Cropped, levels adjusted, recoloured to a single blue ink."
+      },
+      {
+        "id": "credit-2",
+        "title": "Mosque in Bulaq",
+        "maker": "Friedrich Maximilian Hessemer",
+        "date": "7 January 1830",
+        "licence": "Public domain (PDM)",
+        "source": "Städel Museum, Frankfurt am Main",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_in_Bulaq_(SM_5119z).png",
+        "note": "Cropped, levels adjusted, recoloured to a single blue ink."
+      },
+      {
+        "id": "credit-3",
+        "title": "Mosques near Cairo",
+        "maker": "Friedrich Maximilian Hessemer",
+        "date": "1 January 1830",
+        "licence": "Public domain (PDM)",
+        "source": "Städel Museum, Frankfurt am Main",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosques_near_Cairo_(SM_5112z).png",
+        "note": "Cropped, levels adjusted, recoloured to a single blue ink."
+      },
+      {
+        "id": "credit-4",
+        "title": "Mosque of Sultan Hassan, Cairo",
+        "maker": "David Roberts, lithographed by Louis Haghe",
+        "date": "1849",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "Wellcome Collection",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coloured_lithograph_by_Louis_Haghe_after_David_Roberts,_1849_Wellcome_V0049360.jpg",
+        "note": "Reversed to white ink on blue, cropped and resized."
+      },
+      {
+        "id": "credit-5",
+        "title": "Putra Mosque — dome",
+        "maker": "P. Hughes",
+        "date": "2024",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putra_Mosque_-_Dome.gif",
+        "note": "Duotone conversion to the site's blue."
+      },
+      {
+        "id": "credit-6",
+        "title": "Putra Mosque architecture",
+        "maker": "Iamsantanubose",
+        "date": "10 April 2018",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PUTRA_MOSQUE_ARCHITECTURE.jpg",
+        "note": "Cropped and duotoned; the adapted image stays under CC BY-SA 4.0."
+      },
+      {
+        "id": "credit-7",
+        "title": "Federal Territory Mosque, Kuala Lumpur",
+        "maker": "CEphoto, Uwe Aranas",
+        "date": "31 October 2014",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Federal-Territory-Mosque-06.jpg",
+        "note": "Cropped and duotoned; the adapted image stays under CC BY-SA 3.0."
+      },
+      {
+        "id": "credit-8",
+        "title": "Inside Putra Mosque",
+        "maker": "Ariyanto",
+        "date": "27 July 2025",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_Putrajaya_Masjid_Putra_mosque_2025_01.jpg",
+        "note": "Cropped and duotoned; the adapted images stay under CC BY-SA 4.0."
+      },
+      {
+        "id": "credit-9",
+        "title": "Masjid Putra, Putrajaya",
+        "maker": "Muhammad Faqih",
+        "date": "—",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masjid_Putra,_Putrajaya.jpg",
+        "note": "Cropped and duotoned; the adapted image stays under CC BY-SA 4.0."
+      }
+    ],
+    "colophon": "Type: Newsreader and Inter, both open source (SIL Open Font License), served by Google Fonts. Built with Next.js and Tailwind CSS."
+  },
+  "notFoundPage": {
+    "eyebrow": "Error 404",
+    "title": [
+      {
+        "text": "This page is "
+      },
+      {
+        "text": "after hours",
+        "accent": true
+      },
+      {
+        "text": "."
+      }
+    ],
+    "body": "It is not here, or it never was. Either way, the masjid is still open.",
+    "homeCtaLabel": "Back to the homepage",
+    "pillLabel": "Back to the masjid"
+  }
+}

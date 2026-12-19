@@ -1,35 +1,36 @@
+import type { ArtBandData } from "@/content";
 import { Plate } from "@/components/site/plate";
+import { cn } from "@/lib/cn";
+import { focalToPosition } from "@/lib/content/media";
+import { ART_BAND_HEIGHT } from "@/lib/content/page";
 
 /**
- * Full-bleed art break. Two of these punctuate the page — one drawing, one
- * photograph — the way the reference uses its toile panels.
- *
- * The image is rendered as two halves; the motion layer slides them together
- * as the band comes into view, then drifts the plate as it passes.
+ * Full-bleed art break. Rendered as two halves so the motion layer slides
+ * them together as the band comes into view, then drifts the plate as it
+ * passes. Artwork is always its own band and stays separate from copy.
  */
 export function ArtBand({
-  src,
-  position = "50% 50%",
-  height = "h-[clamp(220px,32vw,420px)]",
-  caption,
+  anchor,
+  data,
 }: {
-  src: string;
-  position?: string;
-  height?: string;
-  caption?: string;
+  anchor: string;
+  data: ArtBandData;
 }) {
   return (
-    <section aria-hidden={caption ? undefined : true} className="w-full">
-      <Plate
-        src={src}
-        position={position}
-        halves
-        motion="plate"
-        className={`w-full ${height}`}
-      />
-      {caption ? (
-        <p className="edge pt-3 text-[0.6875rem] tracking-[0.16em] text-blue/70 uppercase">
-          {caption}
+    <section id={anchor} aria-hidden={data.caption.trim() ? undefined : true} className="w-full">
+      <div className={cn(data.fade && "art-fade")}>
+        <Plate
+          image={data.image}
+          position={focalToPosition(data.image.focal)}
+          halves
+          motion="plate"
+          className={cn("w-full", ART_BAND_HEIGHT[data.height])}
+          seed={5}
+        />
+      </div>
+      {data.caption.trim() ? (
+        <p className="edge pt-3 text-[0.6875rem] tracking-[0.16em] text-blue/80 uppercase">
+          {data.caption}
         </p>
       ) : null}
     </section>

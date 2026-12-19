@@ -1,38 +1,40 @@
-import Image from "next/image";
+import type { ImageRef } from "@/content";
 import { cn } from "@/lib/cn";
+import { AppImage } from "@/components/media/app-image";
+import { PlaceholderArt } from "@/components/media/placeholder-art";
 
 /**
- * Engraving plate — a full-bleed band of 19th-century line art, baked to the
- * site's single blue ink.
+ * Full-bleed plate — a band of artwork or photography.
  *
  * `halves` renders the image as two clipped halves so the motion layer can
- * slide them together on scroll (the reference's signature "curtain" move).
- * Both halves point at the same file, so it is one request.
+ * slide them together on scroll (the reference's "curtain" move). Both halves
+ * point at the same file, so it is one request.
  */
 export function Plate({
-  src,
+  image,
   className,
   position = "50% 50%",
   priority = false,
   sizes = "100vw",
-  alt = "",
   halves = false,
   motion,
+  seed = 3,
 }: {
-  src: string;
+  image: ImageRef;
   className?: string;
-  /** object-position — use it to choose which part of the drawing the band keeps */
+  /** object-position — which part of the drawing the band keeps */
   position?: string;
   priority?: boolean;
   sizes?: string;
-  alt?: string;
   halves?: boolean;
   /** data-mo value for the motion layer, e.g. "plate" */
   motion?: string;
+  seed?: number;
 }) {
   const shared = {
-    src,
-    alt,
+    src: image.src,
+    alt: "",
+    decorative: true,
     sizes,
     priority,
     className: "object-cover",
@@ -41,21 +43,25 @@ export function Plate({
 
   return (
     <div className={cn("plate", className)} data-mo={motion}>
-      {halves ? (
+      {!image.src ? (
+        <div role="img" aria-label="Image placeholder" className="absolute inset-0">
+          <PlaceholderArt seed={seed} />
+        </div>
+      ) : halves ? (
         <>
           <div className="plate-half plate-half--l">
             <div className="plate-half__inner">
-              <Image {...shared} alt={alt} fill aria-hidden={alt ? undefined : true} />
+              <AppImage {...shared} fill />
             </div>
           </div>
           <div className="plate-half plate-half--r">
             <div className="plate-half__inner">
-              <Image {...shared} alt={alt} fill aria-hidden={alt ? undefined : true} />
+              <AppImage {...shared} fill />
             </div>
           </div>
         </>
       ) : (
-        <Image {...shared} alt={alt} fill aria-hidden={alt ? undefined : true} />
+        <AppImage {...shared} fill />
       )}
     </div>
   );

@@ -7,6 +7,7 @@ export const contentType = "image/png";
 
 /**
  * Social card. Generated at build time — no external image, no runtime cost.
+ * Same ink-and-paper language as the site: paper field, one blue, hairline rules.
  */
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -18,69 +19,45 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#060b18",
+          background: "#fcfcfc",
           padding: "64px 72px",
           position: "relative",
         }}
       >
         <div
           style={{
-            position: "absolute",
-            width: 900,
-            height: 900,
-            borderRadius: 900,
-            right: -260,
-            top: -420,
-            background:
-              "radial-gradient(circle at center, rgba(51,88,255,0.55), rgba(51,88,255,0) 62%)",
-          }}
-        />
-        <div
-          style={{
             display: "flex",
             alignItems: "center",
-            gap: 18,
-            color: "#ffffff",
-            fontSize: 22,
-            letterSpacing: 6,
+            justifyContent: "space-between",
+            color: "#2a2ecd",
+            fontSize: 20,
+            letterSpacing: 5,
             textTransform: "uppercase",
           }}
         >
-          <span
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 52,
-              height: 52,
-              borderRadius: 16,
-              background: "#ffffff",
-              color: "#060b18",
-              fontSize: 22,
-              letterSpacing: 0,
-            }}
-          >
-            {site.brand.initials}
-          </span>
-          {site.brand.name}
+          <span>{site.brand.name}</span>
+          <span>{site.brand.tagline}</span>
         </div>
+        <div style={{ display: "flex", height: 1, background: "rgba(42,46,205,0.24)", width: "100%", marginTop: 26 }} />
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              color: "#ffffff",
-              fontSize: 86,
-              lineHeight: 0.98,
-              letterSpacing: -2,
+              color: "#2a2ecd",
+              fontSize: 76,
+              fontWeight: 300,
+              lineHeight: 0.94,
+              letterSpacing: -3,
+              textTransform: "uppercase",
               display: "flex",
               flexDirection: "column",
+              maxWidth: 1000,
             }}
           >
-            <span>The masjid is still</span>
-            <span style={{ color: "#9bb6ff" }}>awake. So are we.</span>
+            <span>{site.seo.ogHeadline}</span>
           </div>
-          <div style={{ color: "rgba(255,255,255,0.55)", fontSize: 26 }}>
-            {`${site.brand.tagline} · Volunteer-led · Ages 18–45`}
+          <div style={{ color: "rgba(6,11,24,0.72)", fontSize: 26, marginTop: 24, lineHeight: 1.4 }}>
+            {site.seo.description.slice(0, 120)}
           </div>
         </div>
 
@@ -89,7 +66,7 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            color: "rgba(255,255,255,0.4)",
+            color: "#2a2ecd",
             fontSize: 20,
             letterSpacing: 2,
           }}

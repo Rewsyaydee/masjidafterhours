@@ -3,7 +3,8 @@
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Logo } from "@/components/site/logo";
+import { site } from "@/content";
+import { Wordmark } from "@/components/site/wordmark";
 import { signOut, useAdminSession } from "@/lib/admin/session";
 
 export default function ConsoleLayout({ children }: { children: ReactNode }) {
@@ -16,36 +17,34 @@ export default function ConsoleLayout({ children }: { children: ReactNode }) {
 
   if (!ready || !signedIn) {
     return (
-      <div className="grid min-h-dvh place-items-center">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-          Checking access…
-        </p>
+      <div className="grid min-h-dvh place-items-center bg-paper">
+        <p className="label">Checking access…</p>
       </div>
     );
   }
 
   return (
     <div className="min-h-dvh bg-mist">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-xl">
-        <div className="shell flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-xl">
+        <div className="edge flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/" aria-label="Back to the public site">
-              <Logo compact />
+            <Link href="/" aria-label="Back to the public site" className="text-blue">
+              <Wordmark brand={site.brand} />
             </Link>
-            <span aria-hidden="true" className="hidden h-4 w-px bg-line sm:block" />
-            <span className="hidden font-mono text-[9.5px] tracking-[0.18em] text-muted uppercase sm:block">
-              Content console
+            <span aria-hidden="true" className="hidden h-5 w-px bg-rule sm:block" />
+            <span className="label hidden sm:block">Content console</span>
+            <span className="hidden rounded-full border border-rule px-2.5 py-1 text-[0.625rem] tracking-[0.14em] text-blue uppercase sm:inline-block">
+              Demo
             </span>
-            <span className="chip chip-ice hidden sm:inline-flex">Demo</span>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/"
               target="_blank"
-              className="hidden text-[12px] text-muted transition-colors hover:text-ink sm:block"
+              className="link-underline hidden px-2 text-[0.8125rem] text-blue sm:block"
             >
-              View site ↗
+              View live site ↗
             </Link>
             <button
               type="button"
@@ -53,7 +52,7 @@ export default function ConsoleLayout({ children }: { children: ReactNode }) {
                 signOut();
                 router.replace("/admin");
               }}
-              className="btn btn-ghost btn-sm"
+              className="pill cursor-pointer bg-transparent"
             >
               Logout
             </button>
