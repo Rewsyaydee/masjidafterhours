@@ -881,34 +881,121 @@
 
 .mah-hero {
   --mah-nav-h: 68px;
-  --mah-ticker-h: 46px;
+  --mah-ticker-h: 40px;
+  --mah-canopy-h: clamp(64px, 20.5vw, 210px);
 }
 
 @media (min-width: 640px) {
   .mah-hero {
-    --mah-nav-h: 76px;
-    --mah-ticker-h: 48px;
+    --mah-nav-h: 72px;
   }
 }
 
 @media (min-width: 1024px) {
   .mah-hero {
-    --mah-nav-h: 84px;
+    /* 29vh of visible canopy, capped to its natural aspect at 1024px */
+    --mah-canopy-h: min(29vh, 20.5vw);
   }
 }
 
-/* Keep the centre copy below the canopy artwork; auto margins centre the
-   block in any spare space without letting short viewports push it upward. */
-.mah-hero-center {
-  padding-top: calc(clamp(6rem, 20.8vw, 21rem) + clamp(1rem, 2vw, 1.75rem));
-  padding-bottom: clamp(1.25rem, 4vh, 3.5rem);
+/* Outer illustration frame ------------------------------------------------- */
+.mah-canopy-frame {
+  height: var(--mah-canopy-h);
 }
 
-/* Common laptop heights: trim the bottom breathing room so the ticker stays
-   pinned inside the first viewport. */
-@media (min-width: 768px) and (max-height: 860px) {
+/* Small screens: the trimmed scenes sit low and small, never over the copy. */
+.mah-art-left {
+  width: 46%;
+  opacity: 0.45;
+}
+
+.mah-art-right {
+  width: 50%;
+  opacity: 0.45;
+}
+
+@media (min-width: 640px) {
+  .mah-art-left {
+    width: 42%;
+    opacity: 1;
+  }
+
+  .mah-art-right {
+    width: 46%;
+    opacity: 1;
+  }
+}
+
+/* Desktop: enlarged scenes matching the inspiration composition.
+   - left: ≈50% on 16:9 and grows with viewport height so the minaret tip
+     stays around 28–30% from the top on 16:10 as well.
+   - right: 53% of the framed stage; bushes reach ≈47% from the left. */
+@media (min-width: 1024px) {
+  .mah-art-left {
+    width: clamp(50%, 90.5vh, 60%);
+    opacity: 1;
+  }
+
+  .mah-art-right {
+    width: 53%;
+    opacity: 1;
+  }
+}
+
+/* Centre copy -------------------------------------------------------------- */
+.mah-hero-center {
+  padding-top: calc(var(--mah-canopy-h) + 1.25rem);
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.mah-hero-content {
+  margin-block: auto;
+}
+
+.mah-hero-title {
+  margin-top: 1.1rem;
+  font-size: clamp(2.05rem, 9.4vw, 3.4rem);
+  line-height: 0.84;
+}
+
+.mah-hero-arrow {
+  margin-top: 1.4rem;
+}
+
+@media (min-width: 640px) {
+  .mah-hero-title {
+    margin-top: 1.35rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mah-hero-title {
+    font-size: clamp(3.4rem, 6.4vw, 6.2rem);
+    line-height: 0.82;
+  }
+}
+
+@media (min-width: 1024px) {
   .mah-hero-center {
-    padding-bottom: clamp(1rem, 2.2vh, 1.75rem);
+    /* Start just below the central canopy wreath, with the outer falcon feet
+       and crescent bottom sitting level with the eyebrow. */
+    padding-top: calc(var(--mah-canopy-h) - 1.2vh);
+    padding-bottom: 0;
+    justify-content: flex-start;
+  }
+
+  .mah-hero-content {
+    margin-block: 0;
+  }
+
+  .mah-hero-title {
+    margin-top: 0.75rem;
+    font-size: clamp(2.75rem, min(6.1vw, 10.2vh), 6.2rem);
+    line-height: 0.76;
+  }
+
+  .mah-hero-arrow {
+    margin-top: 0.375rem;
   }
 }
 
@@ -1002,24 +1089,6 @@
   }
   to {
     transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* Very short viewports: tighten the headline a little so the hero still fits
-   comfortably without letting copy collide with the canopy art. */
-@media (min-width: 768px) and (max-height: 760px) {
-  .mah-hero-center {
-    padding-top: calc(clamp(6rem, 20.8vw, 21rem) + 0.5rem);
-    padding-bottom: 0.75rem;
-  }
-
-  .mah-hero-title {
-    margin-top: 1rem;
-    font-size: clamp(2.7rem, 4.9vw, 5rem);
-  }
-
-  .mah-hero-arrow {
-    margin-top: 1rem;
   }
 }
 

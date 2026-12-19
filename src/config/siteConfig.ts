@@ -11,7 +11,7 @@
 export type SiteLogoConfig = {
   src: string;
   alt: string;
-  /** Optional visible height cap in pixels. Defaults to 40. */
+  /** Optional visible height cap in pixels. Defaults to 48. */
   maxHeight?: number;
 };
 
@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
   logo: {
     src: "/assets/client-logo.png",
     alt: "Masjid After Hours",
-    maxHeight: 40,
+    maxHeight: 48,
   },
   heroArtwork: {
     topCanopy: "/assets/top-canopy.png",

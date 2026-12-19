@@ -98,9 +98,9 @@ The client can edit, in plain language:
   upload fields. The three transparent illustration layers and the replaceable
   client logo live in `public/assets/` and are pointed to from
   `src/config/siteConfig.ts`. Replace `public/assets/client-logo.png` (or change
-  `logo.src`, `logo.alt` and optional `logo.maxHeight` in the config) and the
-  centred navbar logo updates automatically, with a text wordmark fallback if
-  the image is missing.
+  `logo.src`, `logo.alt` and optional `logo.maxHeight` in the config; the
+  default is 48px) and the centred navbar logo updates automatically, with a
+  text wordmark fallback if the image is missing.
 - **Sections:** the **Page sections** screen lists every block in page order.
   Main sections can be shown/hidden and reordered. Art bands and any added
   sections can also be duplicated or removed. The **Add a section** library
@@ -222,17 +222,26 @@ the previous published page, section order, anchors and copy.
 ## Images and artwork
 
 - Hero illustration layers: transparent PNGs in
-  `public/assets/top-canopy.png`, `public/assets/left-mosque.png` and
-  `public/assets/right-scene.png`, layered at z-0 with `mix-blend-multiply`
-  under the hero UI. The navbar logo is `public/assets/client-logo.png`. Their
-  paths live in [`src/config/siteConfig.ts`](src/config/siteConfig.ts).
+  `public/assets/top-canopy.png` (2720×581), `public/assets/left-mosque.png`
+  (1528×1117) and `public/assets/right-scene.png` (1991×1519), layered at z-0
+  with `mix-blend-multiply` inside a framed stage (outer horizontal margin
+  `inset-x-4 md:inset-x-6`, `overflow-hidden`) under the z-20 hero copy. On
+  `lg+`, the left scene is width-clamped between 50% and 60% of the framed
+  stage so its archway/minaret tip stays ~28–30% from the top on both 16:9 and
+  16:10 viewports, the right scene is 53% wide, and the canopy is
+  bottom-anchored in a `min(29vh, 20.5vw)` clip frame (trimming only the top
+  garland edge). On smaller screens the scenes scale down and sit low with
+  reduced opacity so they never overlap the headline. The navbar logo is
+  `public/assets/client-logo.png`. Paths live in
+  [`src/config/siteConfig.ts`](src/config/siteConfig.ts).
 - Source JPGs for the hero live in `public/photos/` (`top-canopy.jpg`,
   `left-side.jpg`, `right-side.jpg`, `client-logo.jpg`, plus the full
-  `clean-full-plate.jpg` reference). They were converted without cropping by
-  `python scripts/prepare-hero-assets.py` (Pillow + NumPy, build-time helper
-  only): white paper is removed with colour un-premultiplication, and only the
-  logo's empty outer margin is trimmed. Re-run the script after replacing a
-  source JPG.
+  `clean-full-plate.jpg` reference). `python scripts/prepare-hero-assets.py`
+  (Pillow + NumPy, build-time helper only) removes white paper with colour
+  un-premultiplication and trims only unused transparent canvas: empty lower
+  rows for the canopy, transparent bounds for the two scenes, and the empty
+  outer margin (plus a small safety border) for the logo. No artwork is cropped
+  or resampled. Re-run the script after replacing a source JPG.
 - Existing artwork and photographs: `public/art/` and `public/photos/`.
 - Client uploads after applying a hand-off file: `public/images/uploads/`.
   These files are committed alongside `src/content/site.json`.
@@ -268,7 +277,7 @@ The hero navbar logo is a central config slot in
 [`src/config/siteConfig.ts`](src/config/siteConfig.ts):
 
 ```ts
-logo: { src: "/assets/client-logo.png", alt: "Masjid After Hours", maxHeight: 40 }
+logo: { src: "/assets/client-logo.png", alt: "Masjid After Hours", maxHeight: 48 }
 ```
 
 It renders as a plain `<img>` with `object-contain`, bounded height

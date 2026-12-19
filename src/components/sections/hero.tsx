@@ -58,7 +58,7 @@ export function Hero({
   const logo = siteConfig.logo;
   const logoAlt = logo.alt.trim() || "Masjid After Hours";
   const showLogoFallback = logoFailed || !logo.src;
-  const logoMaxHeight = logo.maxHeight ?? 40;
+  const logoMaxHeight = logo.maxHeight ?? 48;
 
   const links = useMemo(
     () =>
@@ -163,44 +163,46 @@ export function Hero({
         `}</style>
       </noscript>
 
-      {/* Illustration layer: z-0, transparent PNGs, no pointer events. */}
+      {/* Framed illustration stage: z-0, transparent PNG layers, no pointer events. */}
       <div
         aria-hidden="true"
         data-hero-ui="art"
-        className="mah-hero-art pointer-events-none absolute inset-x-0 top-[var(--mah-nav-h)] bottom-[var(--mah-ticker-h)] z-0 select-none overflow-hidden"
+        className="mah-hero-art pointer-events-none absolute inset-x-4 top-[var(--mah-nav-h)] bottom-[var(--mah-ticker-h)] z-0 select-none overflow-hidden md:inset-x-6"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={siteConfig.heroArtwork.topCanopy}
-          alt=""
-          width={2720}
-          height={1530}
-          draggable={false}
-          decoding="async"
-          fetchPriority="high"
-          className="mah-art-canopy pointer-events-none absolute inset-x-0 top-0 h-auto w-full object-contain object-top mix-blend-multiply select-none"
-        />
+        <div className="mah-canopy-frame pointer-events-none absolute inset-x-0 top-0 overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={siteConfig.heroArtwork.topCanopy}
+            alt=""
+            width={2720}
+            height={581}
+            draggable={false}
+            decoding="async"
+            fetchPriority="high"
+            className="mah-art-canopy pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full max-w-none object-contain object-bottom mix-blend-multiply select-none"
+          />
+        </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={siteConfig.heroArtwork.leftMosque}
           alt=""
-          width={2720}
-          height={1530}
+          width={1528}
+          height={1117}
           draggable={false}
           decoding="async"
           fetchPriority="high"
-          className="mah-art-left pointer-events-none absolute bottom-3 left-[-10%] h-auto w-[58%] max-w-[310px] object-contain object-left-bottom opacity-40 mix-blend-multiply select-none sm:bottom-4 sm:left-0 sm:w-[43%] sm:max-w-[430px] sm:opacity-100 lg:bottom-6 lg:w-[38%] lg:max-w-[560px]"
+          className="mah-art-left pointer-events-none absolute bottom-0 left-0 h-auto max-w-none object-contain object-left-bottom mix-blend-multiply select-none"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={siteConfig.heroArtwork.rightScene}
           alt=""
-          width={2720}
-          height={1530}
+          width={1991}
+          height={1519}
           draggable={false}
           decoding="async"
           fetchPriority="high"
-          className="mah-art-right pointer-events-none absolute right-[-10%] bottom-3 h-auto w-[58%] max-w-[310px] object-contain object-right-bottom opacity-40 mix-blend-multiply select-none sm:right-0 sm:bottom-4 sm:w-[43%] sm:max-w-[430px] sm:opacity-100 lg:bottom-6 lg:w-[38%] lg:max-w-[560px]"
+          className="mah-art-right pointer-events-none absolute right-0 bottom-0 h-auto max-w-none object-contain object-right-bottom mix-blend-multiply select-none"
         />
       </div>
 
@@ -209,10 +211,10 @@ export function Hero({
         data-hero-ui="navbar"
         className="mah-hero-nav relative z-30 h-[var(--mah-nav-h)] w-full"
       >
-        <div className="mah-nav-grid grid h-full w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-5 sm:gap-4 sm:px-8 lg:px-12 2xl:px-16">
+        <div className="mah-nav-grid grid h-full w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-5 sm:gap-4 sm:px-8">
           <nav
             aria-label={header.primaryNavLabel}
-            className="hidden items-center gap-5 justify-self-start lg:flex xl:gap-7 2xl:gap-8"
+            className="hidden items-center gap-4 justify-self-start lg:flex xl:gap-7 2xl:gap-8"
           >
             {links.map(({ item, href }) => (
               <a
@@ -272,7 +274,7 @@ export function Hero({
                 decoding="async"
                 onError={() => setLogoFailed(true)}
                 style={{ maxHeight: `${logoMaxHeight}px` }}
-                className="h-auto max-h-10 w-auto max-w-[180px] object-contain"
+                className="h-auto w-auto max-w-[180px] object-contain"
               />
             )}
           </a>
@@ -280,7 +282,7 @@ export function Hero({
           <div className="flex items-center justify-self-end">
             <TallyCta
               cta={cta}
-              className="mah-join-pill inline-flex items-center justify-center rounded-full border border-blue/60 bg-transparent px-4 py-2.5 text-[10.5px] leading-none font-medium tracking-[0.14em] text-blue uppercase transition-all duration-300 hover:bg-blue hover:text-white sm:px-6 sm:py-3 sm:text-[11.5px]"
+              className="mah-join-pill inline-flex items-center justify-center rounded-full border border-blue/50 bg-transparent px-5 py-2.5 text-[12px] leading-none font-medium tracking-normal text-blue transition-all duration-300 hover:bg-blue hover:text-white sm:px-6 sm:text-[13px]"
             >
               {cta.label}
             </TallyCta>
@@ -312,9 +314,9 @@ export function Hero({
         ) : null}
       </header>
 
-      {/* Hero centre: z-10. */}
-      <div className="mah-hero-center relative z-10 flex flex-1 flex-col items-center px-5 sm:px-8">
-        <div className="mah-hero-content my-auto flex w-full flex-col items-center text-center">
+      {/* Hero centre: z-20, above the artwork. */}
+      <div className="mah-hero-center relative z-20 flex flex-1 flex-col items-center px-5 sm:px-8">
+        <div className="mah-hero-content flex w-full flex-col items-center text-center">
           <p
             data-hero-ui="eyebrow"
             className="mah-hero-eyebrow max-w-[94vw] text-[10px] leading-[1.6] font-medium tracking-[0.22em] text-blue uppercase sm:text-[11px] sm:tracking-[0.26em] lg:text-xs"
@@ -322,7 +324,7 @@ export function Hero({
             {data.eyebrow}
           </p>
 
-          <h1 className="mah-hero-title mt-5 w-full max-w-[min(94vw,64rem)] font-serif text-[clamp(2.05rem,9.4vw,3.4rem)] leading-[0.94] font-normal tracking-[-0.03em] text-blue uppercase sm:mt-6 md:text-[clamp(3.4rem,6.4vw,6.2rem)]">
+          <h1 className="mah-hero-title w-full max-w-[min(94vw,64rem)] font-serif font-normal tracking-[-0.03em] text-blue uppercase">
             <span className="sr-only">{plainHeadline}</span>
             <span aria-hidden="true" className="block">
               {headline.lines.map((line, lineIndex) => (
@@ -349,7 +351,7 @@ export function Hero({
               href={`#${scrollTarget}`}
               data-hero-ui="arrow"
               aria-label={data.scrollAriaLabel || "Scroll to the next section"}
-              className="mah-hero-arrow mt-7 inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue/45 text-[1.3rem] leading-none text-blue transition-[transform,border-color,background-color] duration-500 hover:translate-y-1 hover:border-blue sm:mt-8"
+              className="mah-hero-arrow inline-flex h-8 w-8 items-center justify-center text-[1.75rem] leading-none text-blue transition-transform duration-500 hover:translate-y-1"
             >
               <span aria-hidden="true">↓</span>
             </a>
@@ -361,7 +363,7 @@ export function Hero({
       {tickerItems.length ? (
         <div
           data-hero-ui="ticker"
-          className="mah-hero-ticker relative z-20 flex h-[var(--mah-ticker-h)] w-full items-center overflow-hidden border-t border-blue/20"
+          className="mah-hero-ticker relative z-20 flex h-[var(--mah-ticker-h)] w-full items-center overflow-hidden border-t border-blue/20 py-2.5"
         >
           <div className="mah-ticker-track flex w-max items-center" aria-label="Announcements">
             <TickerCopy items={tickerItems} />
@@ -379,11 +381,14 @@ function TickerCopy({ items, duplicate = false }: { items: string[]; duplicate?:
       {items.map((text, index) => (
         <span
           key={`${text}-${index}`}
-          className="inline-flex items-center whitespace-nowrap text-[10px] leading-none font-medium tracking-[0.16em] text-blue uppercase sm:text-[11px]"
+          className="mah-ticker-item inline-flex items-center gap-2.5 whitespace-nowrap text-[12.5px] leading-none font-normal tracking-[-0.005em] text-blue sm:text-[13.5px] lg:text-[14px]"
         >
+          <span aria-hidden="true" className="text-[13px] leading-none text-blue">
+            ↗
+          </span>
           <span>{text}</span>
-          <span aria-hidden="true" className="mx-5 text-[11px] text-blue/45 sm:mx-7">
-            ✦
+          <span aria-hidden="true" className="ml-4 text-[11px] leading-none text-blue/60 sm:ml-6">
+            •
           </span>
         </span>
       ))}
