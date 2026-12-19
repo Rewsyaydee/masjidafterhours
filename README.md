@@ -26,7 +26,7 @@ Node 20+ is required.
 
 | Section | Anchor | What it does |
 | --- | --- | --- |
-| Hero | `#home` | Artwork band, headline, buttons, scroll cue, scrolling ticker |
+| Hero | `#home` | Illustrated canopy hero: centred logo navbar, character-reveal headline, down arrow, bottom ticker |
 | About us | `#about` | Arch-framed plate, opening statement, mission / vision / purpose |
 | Art bands | — | Full-bleed artwork or photography strips with optional captions |
 | Programmes | `#programmes` | Programme list; hover reveals a photograph, click opens the detail |
@@ -80,7 +80,7 @@ lives at `/admin/console`.
 
 The client can edit, in plain language:
 
-- **Every section on the page:** hero words, buttons, artwork and scrolling
+- **Every section on the page:** hero eyebrow, headline lines and scrolling
   messages; About photo, caption, story and mission points; Programmes and
   their pop-up sheets; Join us panel, steps, buttons and background photo;
   Crew, Voices, Updates and every Art band.
@@ -91,19 +91,25 @@ The client can edit, in plain language:
   client never has to think about pixel sizes. A visual crop control sets the
   focal point; simple presets (Centre, Top, Bottom, Left, Right) work without a
   mouse drag.
-- **Hero artwork specifically:** it is its own band above the headline, never
-  behind the text. Replace it with any photo, choose Small / Medium / Large,
-  and optionally turn on a soft fade-to-paper edge. No hard-coded file path or
-  blend mode is involved.
+- **Hero navbar:** the six menu links and the outlined **Join Us** pill are
+  edited from **Header** in the console. Each link can jump to a page section or
+  open a web address; hidden targets are flagged in plain language.
+- **Hero artwork and navbar logo:** these are file/config slots rather than
+  upload fields. The three transparent illustration layers and the replaceable
+  client logo live in `public/assets/` and are pointed to from
+  `src/config/siteConfig.ts`. Replace `public/assets/client-logo.png` (or change
+  `logo.src`, `logo.alt` and optional `logo.maxHeight` in the config) and the
+  centred navbar logo updates automatically, with a text wordmark fallback if
+  the image is missing.
 - **Sections:** the **Page sections** screen lists every block in page order.
   Main sections can be shown/hidden and reordered. Art bands and any added
   sections can also be duplicated or removed. The **Add a section** library
   offers Text, Photo gallery, Image, Quote, Call to action and Art band. Every
   added section has sensible fields, accessible output and the site's design
   and motion.
-- **Shared parts:** Header menu links and button, Footer words and artwork,
-  Site details (brand, logo, browser/Google/social text, contact details),
-  the Credits page and the 404 page.
+- **Shared parts:** Header menu links and Join Us button, Footer words and
+  artwork, Site details (brand, footer/credits logo, browser/Google/social text,
+  contact details), the Credits page and the 404 page.
 
 Working rules:
 
@@ -215,6 +221,18 @@ the previous published page, section order, anchors and copy.
 
 ## Images and artwork
 
+- Hero illustration layers: transparent PNGs in
+  `public/assets/top-canopy.png`, `public/assets/left-mosque.png` and
+  `public/assets/right-scene.png`, layered at z-0 with `mix-blend-multiply`
+  under the hero UI. The navbar logo is `public/assets/client-logo.png`. Their
+  paths live in [`src/config/siteConfig.ts`](src/config/siteConfig.ts).
+- Source JPGs for the hero live in `public/photos/` (`top-canopy.jpg`,
+  `left-side.jpg`, `right-side.jpg`, `client-logo.jpg`, plus the full
+  `clean-full-plate.jpg` reference). They were converted without cropping by
+  `python scripts/prepare-hero-assets.py` (Pillow + NumPy, build-time helper
+  only): white paper is removed with colour un-premultiplication, and only the
+  logo's empty outer margin is trimmed. Re-run the script after replacing a
+  source JPG.
 - Existing artwork and photographs: `public/art/` and `public/photos/`.
 - Client uploads after applying a hand-off file: `public/images/uploads/`.
   These files are committed alongside `src/content/site.json`.
@@ -246,10 +264,21 @@ originals.
 
 ### Logo
 
-The site ships with a stacked text wordmark (three lines from
-`brand.wordmarkLines`). Uploading or choosing a logo in **Site details** sets
-`brand.logo` and replaces the text wordmark in the header, footer, credits page
-and 404 page. Clearing the logo falls back to the text wordmark automatically.
+The hero navbar logo is a central config slot in
+[`src/config/siteConfig.ts`](src/config/siteConfig.ts):
+
+```ts
+logo: { src: "/assets/client-logo.png", alt: "Masjid After Hours", maxHeight: 40 }
+```
+
+It renders as a plain `<img>` with `object-contain`, bounded height
+(`maxHeight`) and `max-width: 180px`, so replacing it with a PNG or SVG of any
+aspect ratio keeps the three-zone navbar aligned. If the image is missing or
+fails to load, the navbar shows a text wordmark built from `logo.alt`.
+
+The rest of the site (footer, credits page, 404 page) still uses the optional
+`brand.logo` set in **Site details**, falling back to the stacked text wordmark
+from `brand.wordmarkLines`.
 
 ---
 
@@ -265,7 +294,7 @@ Registration is on hold, so the site uses the Tally form as a popup:
   form opens in a new tab instead
 
 To change the form link, edit it on the relevant button(s) in the admin console
-(Header, Hero, Join us, Programmes pop-up) or in `src/content/site.json`.
+(Header, Join us, Programmes pop-up) or in `src/content/site.json`.
 
 ---
 
@@ -292,8 +321,8 @@ never holds deployment or repository credentials.
 src/
 ├─ app/
 │  ├─ layout.tsx              fonts, metadata from site.json, global styles
-│  ├─ page.tsx                home page: header, section renderer, footer, motion
-│  ├─ globals.css             design tokens, utility classes, artwork fade
+│  ├─ page.tsx                home page: section renderer (hero includes navbar), footer, motion
+│  ├─ globals.css             design tokens, utility classes, hero entrance + ticker styles
 │  ├─ not-found.tsx           editable 404 page
 │  ├─ credits/page.tsx        editable credits page
 │  ├─ icon.svg
@@ -304,12 +333,14 @@ src/
 │     ├─ console/             content console (session guarded)
 │     └─ preview/             draft preview using the public components
 ├─ components/
-│  ├─ site/                   header, footer, wordmark, ticker, plate, modal, CTA
+│  ├─ site/                   footer, wordmark, plate, modal, CTA
 │  ├─ motion/                 GSAP + Lenis scroll layer and text split
-│  ├─ sections/               core sections + prebuilt editable sections
+│  ├─ sections/               hero (illustrated, animated, with navbar/ticker) + core/prebuilt sections
 │  ├─ page/section-renderer.tsx  shared ordered renderer for public + preview
 │  ├─ media/                  AppImage (blob-safe next/image), Media, placeholder art
 │  └─ admin/                  console shell, editors, field controls, image picker
+├─ config/
+│  └─ siteConfig.ts           replaceable hero logo + hero artwork paths
 ├─ content/
 │  ├─ types.ts                typed content model
 │  ├─ site.json               canonical published content
@@ -325,13 +356,15 @@ src/
 scripts/
 ├─ apply-content.mjs          developer hand-off apply command
 ├─ apply-content.test.mjs     Node test suite for the apply tool
-└─ media-manifest.mjs         regenerates media-library.json from public/
+├─ media-manifest.mjs         regenerates media-library.json from public/
+└─ prepare-hero-assets.py     converts hero JPG sources to transparent PNGs
 design/
 ├─ engravings/                original drawings and photographs
 └─ bake.js                    artwork pipeline (dev only)
 public/
+├─ assets/                    transparent hero layers + replaceable client logo
 ├─ art/                       baked plates
-├─ photos/                    baked duotone photographs
+├─ photos/                    baked duotone photographs + hero source JPGs
 └─ images/uploads/            created by content:apply for client uploads
 ```
 
@@ -352,12 +385,12 @@ is MIT licensed, which keeps the project free of recurring costs.
 | Move | Where | How |
 | --- | --- | --- |
 | Smooth scroll, gliding anchors | whole page | Lenis, driven by `gsap.ticker` |
-| Band settles, headline assembles | hero | one intro timeline, characters at `stagger 0.022` |
+| Hero entrance | hero (own CSS/JS, not the GSAP layer) | 35 headline chars reveal at 40ms stagger (150ms fade + 4px rise, `cubic-bezier(0.22, 1, 0.36, 1)`), then after 200ms the transparent artwork brightens over 1.8s while eyebrow/arrow (0.6s), navbar/Join Us (0.7s) and ticker (0.8s) illuminate |
 | Headings fill in from pale ink | every section title | words scrubbed from `opacity .14` to `1` |
 | Paragraphs, lists, rows rise in | about, programmes, crew, updates, prebuilt sections, footer | `y` + `opacity`, reversing on the way back up |
 | Artwork bands close like a curtain | art bands, band-layout image sections, footer plate | two clipped halves sliding from ±18 %, then a slow parallax |
 | Blue panels arrive | join us, blue call-to-action | scale `0.965` → `1` |
-| Header leaves, then returns | sticky header | `yPercent` −120 on the way down, 0 on the way up |
+| Ticker marquee | hero bottom bar | slow infinite CSS loop of the hero ticker messages; pauses on hover |
 
 **Declaring motion in markup.** Sections stay server components; they opt in with
 a data attribute and the motion layer does the rest.
@@ -371,22 +404,30 @@ a data attribute and the motion layer does the rest.
 | `data-mo="plate"` | curtain + parallax for an artwork band |
 | `data-mo="cta"` | the arrival scale for blue panels |
 
-The hero is the exception: it uses `.hero-line` for the characters and
-`data-mo="hero-plate"` / `data-mo="hero-fade"` for the artwork and copy. The
-layer tolerates hidden sections (for example a hidden hero or no art bands).
+The illustrated hero manages its own entrance in
+`src/components/sections/hero.tsx` + `.mah-hero*` rules in `globals.css`. It
+renders every character as an individual span (with a hidden complete copy for
+screen readers), primes the artwork/UI hidden in CSS, and JS only adds
+`.is-revealing` and `.is-illuminated` at the right moments. Reduced motion and
+no-JS visitors see the finished hero immediately (no ticker animation either).
+The GSAP layer tolerates hidden sections (for example a hidden hero or no art
+bands).
 
 **Two rules to keep**
 
-- Everything must be legible without motion. Nothing in the CSS hides content
-  until JS runs: the page at rest is the finished design, and the motion only
-  re-arranges how it arrives.
-- Every timeline is created inside a `gsap.context`, and the split text is
-  restored on unmount, so React's strict-mode double mount cannot leave the page
-  half-animated.
+- Every section below the hero must be legible without motion: nothing there is
+  hidden until JS runs; the page at rest is the finished design and motion only
+  re-arranges how it arrives. The hero primes its entrance in CSS from the
+  server render (to avoid a flash) and reveals it with JS, with `<noscript>` and
+  reduced-motion overrides that show the finished hero immediately.
+- Every GSAP timeline is created inside a `gsap.context`, and the split text is
+  restored on unmount, so React's strict-mode double mount cannot leave a
+  section half-animated.
 
-**Reduced motion.** With `prefers-reduced-motion: reduce` the layer returns before
-doing anything: no Lenis, no split text, no timelines. The page is static and
-complete. The same is true if JavaScript never arrives.
+**Reduced motion.** With `prefers-reduced-motion: reduce` the GSAP layer returns
+before doing anything (no Lenis, no split text, no timelines), and the hero skips
+its entrance and ticker animation, showing the settled design immediately. The
+hero also shows its finished state if JavaScript never arrives.
 
 ---
 
@@ -398,8 +439,11 @@ complete. The same is true if JavaScript never arrives.
   audit the live content from the admin validation before downloading changes
 - All motion is disabled under `prefers-reduced-motion`, and the page is legible
   without JavaScript at all
-- Images go through `next/image` (AVIF/WebP, lazy by default, hero prioritised);
-  admin blob previews render unoptimised through the shared `AppImage` wrapper
+- Most images go through `next/image` (AVIF/WebP, lazy by default); admin blob
+  previews render unoptimised through the shared `AppImage` wrapper. The hero
+  artwork layers and replaceable navbar logo are plain `<img>` elements so the
+  transparent PNGs (with multiply blending) and any config logo URL work
+  directly, with explicit dimensions on the art layers to avoid layout shift
 - Fonts are self-hosted through `next/font` — no third-party request, no layout
   shift
 - Two motion dependencies only (GSAP, Lenis) — no UI kit, no icon library
@@ -433,12 +477,14 @@ edit it under **Site details**; the admin validation checks it starts with
 
 ## Scope
 
-Included: one-page responsive site with editable ordered sections and prebuilt
-section library, programme and notice pop-ups, contact links, editable credits
-and 404 pages, plain-language admin console with browser-local drafts, image
-upload/resize/compression/crop, draft preview, single-file hand-off, developer
-apply command with tests, accessibility, reduced-motion support, Vercel
-deployment.
+Included: one-page responsive site with the illustrated “Masjid After Hours”
+hero (transparent layered artwork, character-by-character entrance, centred
+replaceable config logo, bottom announcement ticker), editable ordered sections
+and prebuilt section library, programme and notice pop-ups, contact links,
+editable credits and 404 pages, plain-language admin console with browser-local
+drafts, image upload/resize/compression/crop, draft preview, single-file
+hand-off, developer apply command with tests, accessibility, reduced-motion
+support, Vercel deployment.
 
 Not included: database, real authentication, live publishing from the browser,
 rich-text/HTML page builder, new arbitrary pages, member records, payments,

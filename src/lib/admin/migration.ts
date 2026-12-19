@@ -184,10 +184,6 @@ export function migrateLegacyDraft(input: unknown, defaults: SiteContent): SiteC
       ...data,
       eyebrow: str(oldHero, "eyebrow", data.eyebrow),
       title: readTitleLines(oldHero.title, data.title),
-      lead: str(oldHero, "lead", data.lead),
-      primaryCta: readButton(oldHero.primaryCta, data.primaryCta),
-      secondaryCta: readButton(oldHero.secondaryCta, data.secondaryCta),
-      microPoints: stringList(oldHero, "microPoints") ?? data.microPoints,
     } satisfies HeroSection["data"];
   }
 

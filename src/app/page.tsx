@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content";
 import { SectionRenderer } from "@/components/page/section-renderer";
-import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { MotionLayer } from "@/components/motion/motion-layer";
 
@@ -30,15 +29,8 @@ export default function HomePage() {
         {site.header.skipToContentLabel || "Skip to content"}
       </a>
 
-      <SiteHeader
-        brand={site.brand}
-        header={site.header}
-        nav={site.nav}
-        sections={site.sections}
-      />
-
       <main id="main">
-        <SectionRenderer sections={site.sections} />
+        <SectionRenderer sections={site.sections} header={site.header} nav={site.nav} />
       </main>
 
       <SiteFooter

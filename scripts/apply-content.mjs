@@ -345,18 +345,8 @@ export function validateHandoffPackage(pkg) {
 
       switch (section.type) {
         case "hero":
-          needString(data, "eyebrow", where);
+          needString(data, "eyebrow", where, { allowEmpty: false, label: "small line above the headline" });
           checkTitleLines(data.title, `${where}.title`);
-          needString(data, "lead", where);
-          checkButton(data.primaryCta, `${where}.primaryCta`);
-          checkButton(data.secondaryCta, `${where}.secondaryCta`);
-          checkStringArray(data.microPoints, `${where}.microPoints`);
-          if (!isRecord(data.art)) push(`${where}.art: missing artwork details.`);
-          else {
-            checkImage(data.art.image, `${where}.art.image`, { allowDecorative: true });
-            if (!HEIGHTS.has(data.art.height)) push(`${where}.art.height: invalid height.`);
-            needBool(data.art, "fade", `${where}.art`, false);
-          }
           checkList(data.ticker, `${where}.ticker`, (item, at) => needString(item, "text", at));
           needString(data, "scrollAriaLabel", where);
           break;

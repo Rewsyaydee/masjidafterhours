@@ -30,6 +30,16 @@
     "group": "Photographs"
   },
   {
+    "src": "/photos/clean-full-plate.jpg",
+    "label": "Clean full plate",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/client-logo.jpg",
+    "label": "Client logo",
+    "group": "Photographs"
+  },
+  {
     "src": "/photos/dome-lattice.jpg",
     "label": "Dome lattice",
     "group": "Photographs"
@@ -45,8 +55,23 @@
     "group": "Photographs"
   },
   {
+    "src": "/photos/left-side.jpg",
+    "label": "Left side",
+    "group": "Photographs"
+  },
+  {
     "src": "/photos/mosque-water.jpg",
     "label": "Mosque water",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/right-side.jpg",
+    "label": "Right side",
+    "group": "Photographs"
+  },
+  {
+    "src": "/photos/top-canopy.jpg",
+    "label": "Top canopy",
     "group": "Photographs"
   }
 ]

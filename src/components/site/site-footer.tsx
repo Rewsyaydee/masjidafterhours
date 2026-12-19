@@ -58,7 +58,7 @@ export function SiteFooter({
             </ul>
           </div>
 
-          <div className="col-span-6 md:col-span-3 md:col-start-10">
+          <div id="contact" className="col-span-6 scroll-mt-24 md:col-span-3 md:col-start-10">
             <p className="text-[0.6875rem] tracking-[0.16em] text-white/80 uppercase">
               {footer.contactLabel}
             </p>

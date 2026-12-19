@@ -152,12 +152,12 @@ export function validateDraftForExport(content: SiteContent): DraftIssue[] {
     switch (section.type) {
       case "hero": {
         const data = section.data;
+        if (!data.eyebrow.trim()) {
+          collector.error("Add the small line above the headline in Top of page (Hero).", section.id);
+        }
         if (!data.title.some((line) => line.text.trim())) {
           collector.error("Add a headline in Top of page (Hero).", section.id);
         }
-        checkImage(data.art.image, "Hero artwork", section.id, collector, { allowDecorative: true });
-        checkButton(data.primaryCta, "Hero primary button", section.id, content, collector);
-        checkButton(data.secondaryCta, "Hero secondary button", section.id, content, collector);
         break;
       }
       case "about": {

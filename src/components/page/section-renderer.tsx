@@ -1,4 +1,4 @@
-import type { PageSection } from "@/content";
+import type { HeaderContent, NavItem, PageSection } from "@/content";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { ArtBand } from "@/components/sections/art-band";
@@ -19,7 +19,15 @@ import {
  * Renders an ordered list of page sections. Shared by the public home page and
  * the admin draft preview so both always use the exact same components.
  */
-export function SectionRenderer({ sections }: { sections: PageSection[] }) {
+export function SectionRenderer({
+  sections,
+  header,
+  nav,
+}: {
+  sections: PageSection[];
+  header: HeaderContent;
+  nav: NavItem[];
+}) {
   const visible = sections.filter((section) => !section.hidden);
 
   return (
@@ -35,6 +43,8 @@ export function SectionRenderer({ sections }: { sections: PageSection[] }) {
                 anchor={section.anchor}
                 data={section.data}
                 sections={sections}
+                header={header}
+                nav={nav}
                 scrollTarget={nextAnchor}
               />
             );

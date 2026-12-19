@@ -119,6 +119,15 @@ export function HeaderEditor() {
       </Panel>
 
       <Panel
+        title="Hero navbar logo"
+        description="The centred logo in the hero navbar comes from src/config/siteConfig.ts. Replace public/assets/client-logo.png or update the logo path, alt text and height there; a text wordmark is shown automatically if the image is missing."
+      >
+        <p className="text-[12.5px] leading-relaxed text-muted">
+          This is separate from the footer and Credits logo in Site details.
+        </p>
+      </Panel>
+
+      <Panel
         title="Menu wording for screen readers"
         description="These short labels are not shown on the page; they are read aloud by screen readers."
       >

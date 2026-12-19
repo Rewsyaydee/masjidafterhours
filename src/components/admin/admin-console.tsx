@@ -36,7 +36,7 @@ import {
 } from "./workspace";
 
 const SECTION_HINTS: Record<SectionType, string> = {
-  hero: "The top of the page: headline, buttons, artwork and scrolling messages.",
+  hero: "The top of the page: illustrated artwork, headline and scrolling messages.",
   about: "The story, mission points and framed photo.",
   artBand: "A full-width strip of artwork with an optional caption.",
   programmes: "The programme list and its pop-up sheets.",

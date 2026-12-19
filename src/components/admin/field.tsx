@@ -304,15 +304,23 @@ export function StringListEditor({
 
 export function TitleLinesEditor({
   label = "Headline",
-  hint = "Each line is one line of the headline. Use the Aa button to make a line italic.",
+  hint,
   lines,
   onChange,
+  allowAccent = true,
 }: {
   label?: string;
   hint?: string;
   lines: TitleLine[];
   onChange: (lines: TitleLine[]) => void;
+  /** Set to false when the destination design has no italic accent style. */
+  allowAccent?: boolean;
 }) {
+  const helper =
+    hint ??
+    (allowAccent
+      ? "Each line is one line of the headline. Use the Aa button to make a line italic."
+      : "Each line is one line of the headline.");
   function move(index: number, direction: "up" | "down") {
     const target = direction === "up" ? index - 1 : index + 1;
     if (target < 0 || target >= lines.length) return;
@@ -324,7 +332,7 @@ export function TitleLinesEditor({
   return (
     <div>
       <p className="text-[13px] font-medium text-ink">{label}</p>
-      {hint ? <p className="mt-0.5 text-xs leading-relaxed text-muted">{hint}</p> : null}
+      {helper ? <p className="mt-0.5 text-xs leading-relaxed text-muted">{helper}</p> : null}
       <div className="mt-2 grid gap-2">
         {lines.map((line, index) => (
           <div key={index} className="flex items-center gap-2">
@@ -340,25 +348,27 @@ export function TitleLinesEditor({
               }}
               className={inputClass}
             />
-            <button
-              type="button"
-              aria-pressed={Boolean(line.accent)}
-              aria-label={`Italic accent for line ${index + 1}`}
-              title="Italic accent"
-              onClick={() => {
-                const next = [...lines];
-                next[index] = { ...line, accent: !line.accent };
-                onChange(next);
-              }}
-              className={cn(
-                "grid h-9 w-9 shrink-0 place-items-center rounded-lg border font-serif text-[14px] italic transition-colors",
-                line.accent
-                  ? "border-blue bg-blue text-white"
-                  : "border-line bg-white text-muted hover:border-blue/40",
-              )}
-            >
-              Aa
-            </button>
+            {allowAccent ? (
+              <button
+                type="button"
+                aria-pressed={Boolean(line.accent)}
+                aria-label={`Italic accent for line ${index + 1}`}
+                title="Italic accent"
+                onClick={() => {
+                  const next = [...lines];
+                  next[index] = { ...line, accent: !line.accent };
+                  onChange(next);
+                }}
+                className={cn(
+                  "grid h-9 w-9 shrink-0 place-items-center rounded-lg border font-serif text-[14px] italic transition-colors",
+                  line.accent
+                    ? "border-blue bg-blue text-white"
+                    : "border-line bg-white text-muted hover:border-blue/40",
+                )}
+              >
+                Aa
+              </button>
+            ) : null}
             <RowButtons
               index={index}
               total={lines.length}

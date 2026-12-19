@@ -8,7 +8,6 @@ import { loadPreviewSnapshot } from "@/lib/admin/content-store";
 import { useAdminSession } from "@/lib/admin/session";
 import { hydrateContentImages } from "@/lib/content/media";
 import { SectionRenderer } from "@/components/page/section-renderer";
-import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { MotionLayer } from "@/components/motion/motion-layer";
 
@@ -117,15 +116,12 @@ export default function PreviewPage() {
         </div>
       </div>
 
-      <SiteHeader
-        brand={content.brand}
-        header={content.header}
-        nav={content.nav}
-        sections={content.sections}
-      />
-
       <main id="main">
-        <SectionRenderer sections={content.sections} />
+        <SectionRenderer
+          sections={content.sections}
+          header={content.header}
+          nav={content.nav}
+        />
       </main>
 
       <SiteFooter

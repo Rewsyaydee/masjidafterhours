@@ -37,40 +37,46 @@
   "nav": [
     {
       "id": "nav-1",
-      "label": "Home",
+      "label": "Programs",
       "action": "section",
-      "target": "hero"
+      "target": "programmes"
     },
     {
       "id": "nav-2",
-      "label": "About",
+      "label": "Activities",
       "action": "section",
-      "target": "about"
+      "target": "updates"
     },
     {
       "id": "nav-3",
-      "label": "Programmes",
+      "label": "Youth",
       "action": "section",
       "target": "programmes"
     },
     {
       "id": "nav-4",
-      "label": "Join us",
+      "label": "Night Prayers",
       "action": "section",
-      "target": "join"
+      "target": "programmes"
     },
     {
       "id": "nav-5",
-      "label": "Updates",
+      "label": "Community",
       "action": "section",
-      "target": "updates"
+      "target": "about"
+    },
+    {
+      "id": "nav-6",
+      "label": "Contact",
+      "action": "url",
+      "target": "#contact"
     }
   ],
   "header": {
     "cta": {
-      "label": "Volunteer",
-      "action": "tally",
-      "target": "https://tally.so/r/VLd5WJ"
+      "label": "Join Us",
+      "action": "section",
+      "target": "join"
     },
     "primaryNavLabel": "Primary",
     "mobileNavLabel": "Mobile",
@@ -106,48 +112,18 @@
       "type": "hero",
       "anchor": "home",
       "data": {
-        "eyebrow": "Volunteer-led · After hours",
+        "eyebrow": "• NIGHTTIME FELLOWSHIP & SPIRITUALITY •",
         "title": [
           {
-            "text": "The masjid is still"
+            "text": "THE MASJID IS"
           },
           {
-            "text": "awake.",
-            "accent": true
+            "text": "STILL AWAKE,"
           },
           {
-            "text": "So are we."
+            "text": "SO ARE WE."
           }
         ],
-        "lead": "Masjid After Hours Crew is a volunteer collective keeping the masjid warm after the last prayer — late circles, quiet service, and company for anyone still awake.",
-        "primaryCta": {
-          "label": "Become a volunteer",
-          "action": "tally",
-          "target": "https://tally.so/r/VLd5WJ"
-        },
-        "secondaryCta": {
-          "label": "See our programmes",
-          "action": "section",
-          "target": "programmes"
-        },
-        "microPoints": [
-          "Ages 18–45",
-          "No experience needed",
-          "Just show up"
-        ],
-        "art": {
-          "image": {
-            "src": "/art/ibn-tulun.jpg",
-            "alt": "",
-            "decorative": true,
-            "focal": {
-              "x": 50,
-              "y": 62
-            }
-          },
-          "height": "small",
-          "fade": false
-        },
         "ticker": [
           {
             "text": "Newcomer welcome night — second Friday, after Isha"

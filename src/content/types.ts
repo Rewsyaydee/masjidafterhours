@@ -123,17 +123,11 @@ export type ArtBandData = {
 
 export type HeroData = {
   eyebrow: string;
+  /** Headline lines, rendered one per line in the hero. */
   title: TitleLine[];
-  lead: string;
-  primaryCta: Button;
-  secondaryCta: Button;
-  microPoints: string[];
-  art: {
-    image: ImageRef;
-    height: ImageHeight;
-    fade: boolean;
-  };
+  /** Announcements repeated in the ticker bar at the bottom of the hero. */
   ticker: TickerItem[];
+  /** Screen-reader label for the down-arrow link under the headline. */
   scrollAriaLabel: string;
 };
 

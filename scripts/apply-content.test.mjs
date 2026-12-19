@@ -31,12 +31,12 @@ function clone(value) {
 
 function makePackage() {
   const content = clone(baseContent);
-  const hero = content.sections.find((section) => section.type === "hero");
-  hero.data.art.image = {
+  const about = content.sections.find((section) => section.type === "about");
+  about.data.image = {
     src: "/images/uploads/up-test12345.webp",
     uploadId: "up-test12345",
-    alt: "",
-    decorative: true,
+    alt: "A photo of the mosque",
+    decorative: false,
     focal: { x: 50, y: 60 },
   };
   return {
@@ -86,9 +86,9 @@ test("apply writes content and image, and is idempotent", () => {
     assert.deepEqual(readFileSync(imageFile), sampleBytes);
 
     const written = JSON.parse(readFileSync(contentFile, "utf8"));
-    const hero = written.sections.find((section) => section.type === "hero");
-    assert.equal(hero.data.art.image.src, "/images/uploads/up-test12345.webp");
-    assert.equal("uploadId" in hero.data.art.image, false);
+    const aboutWritten = written.sections.find((section) => section.type === "about");
+    assert.equal(aboutWritten.data.image.src, "/images/uploads/up-test12345.webp");
+    assert.equal("uploadId" in aboutWritten.data.image, false);
 
     const before = readFileSync(contentFile, "utf8");
     const second = applyHandoffPackage(pkg, { root });
@@ -105,22 +105,22 @@ test("one uploaded image shared by two slots is written once", () => {
   const root = makeTempRoot();
   try {
     const pkg = makePackage();
-    const about = pkg.content.sections.find((section) => section.type === "about");
-    about.data.image = {
+    const artBand = pkg.content.sections.find((section) => section.type === "artBand");
+    artBand.data.image = {
       src: "/images/uploads/up-test12345.webp",
       uploadId: "up-test12345",
-      alt: "A shared photo",
-      decorative: false,
+      alt: "",
+      decorative: true,
       focal: { x: 50, y: 50 },
     };
     const summary = applyHandoffPackage(pkg, { root });
     assert.deepEqual(summary.imagesWritten, ["public/images/uploads/up-test12345.webp"]);
     const written = JSON.parse(readFileSync(path.join(root, "src", "content", "site.json"), "utf8"));
     const aboutWritten = written.sections.find((section) => section.type === "about");
-    const heroWritten = written.sections.find((section) => section.type === "hero");
+    const artBandWritten = written.sections.find((section) => section.type === "artBand");
     assert.equal(aboutWritten.data.image.src, "/images/uploads/up-test12345.webp");
     assert.equal(aboutWritten.data.image.uploadId, undefined);
-    assert.equal(heroWritten.data.art.image.src, "/images/uploads/up-test12345.webp");
+    assert.equal(artBandWritten.data.image.src, "/images/uploads/up-test12345.webp");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

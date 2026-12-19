@@ -63,74 +63,27 @@ function HeroEditor({ sectionId, data }: { sectionId: string; data: HeroData }) 
 
   return (
     <>
-      <Panel title="Main words" description="The first thing a visitor reads.">
+      <Panel
+        title="Headline"
+        description="The big words in the middle of the hero, above the down arrow."
+      >
         <Field
           label="Small line above the headline"
           value={data.eyebrow}
-          onChange={(value) => patch({ ...data, eyebrow: value })}
+          onChange={(eyebrow) => patch({ ...data, eyebrow })}
         />
         <TitleLinesEditor
+          label="Headline lines"
+          hint="Each line is one line of the headline. It is shown in uppercase royal-blue serif."
           lines={data.title}
+          allowAccent={false}
           onChange={(title) => patch({ ...data, title })}
-        />
-        <Field
-          label="Introduction"
-          textarea
-          rows={3}
-          value={data.lead}
-          onChange={(value) => patch({ ...data, lead: value })}
-        />
-        <StringListEditor
-          label="Small facts under the buttons"
-          hint="Short points shown in one line. Leave the list empty to hide it."
-          items={data.microPoints}
-          addLabel="Add a fact"
-          onChange={(microPoints) => patch({ ...data, microPoints })}
-        />
-      </Panel>
-
-      <Panel title="Buttons">
-        <ButtonEditor
-          title="Main button"
-          button={data.primaryCta}
-          onChange={(primaryCta) => patch({ ...data, primaryCta })}
-        />
-        <ButtonEditor
-          title="Second button"
-          button={data.secondaryCta}
-          onChange={(secondaryCta) => patch({ ...data, secondaryCta })}
-        />
-      </Panel>
-
-      <Panel
-        title="Top artwork"
-        description="The artwork sits in its own band above the headline. It never sits behind the words, so a colour, dark or light photo all work without blending into the text."
-      >
-        <ImageField
-          label="Hero artwork"
-          image={data.art.image}
-          onChange={(image) => patch({ ...data, art: { ...data.art, image } })}
-          allowDecorative
-          previewAspect="aspect-[16/6]"
-          seed={1}
-        />
-        <SelectField
-          label="Artwork height"
-          value={data.art.height}
-          options={HEIGHT_OPTIONS}
-          onChange={(height) => patch({ ...data, art: { ...data.art, height } })}
-        />
-        <Toggle
-          label="Soften the bottom edge"
-          hint="Adds a gentle fade so the artwork eases into the page."
-          checked={data.art.fade}
-          onChange={(fade) => patch({ ...data, art: { ...data.art, fade } })}
         />
       </Panel>
 
       <Panel
         title="Scrolling message bar"
-        description="Short notices that scroll in a line under the hero. Leave the list empty to hide the bar."
+        description="Short notices that scroll in a line along the bottom of the hero. Leave the list empty to hide the bar."
       >
         <StringListEditor
           label="Messages"
@@ -142,11 +95,22 @@ function HeroEditor({ sectionId, data }: { sectionId: string; data: HeroData }) 
 
       <Panel title="Accessibility">
         <Field
-          label="Scroll-down button label"
-          hint="Read aloud by screen readers for the round down-arrow button under the hero."
+          label="Down-arrow button label"
+          hint="Read aloud by screen readers for the round down arrow under the headline."
           value={data.scrollAriaLabel}
           onChange={(scrollAriaLabel) => patch({ ...data, scrollAriaLabel })}
         />
+      </Panel>
+
+      <Panel title="Hero artwork and logo">
+        <p className="text-[13px] leading-relaxed text-muted">
+          The three illustration layers (canopy, mosque on the left, scene on the right) and the
+          centred client logo come from the artwork files in <code className="text-ink">public/assets/</code>.
+          Replace <code className="text-ink">public/assets/client-logo.png</code> or update the
+          logo path, alt text and height in{" "}
+          <code className="text-ink">src/config/siteConfig.ts</code>. If the logo image is missing,
+          the navbar shows a text wordmark instead.
+        </p>
       </Panel>
     </>
   );
